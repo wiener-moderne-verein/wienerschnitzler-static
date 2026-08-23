@@ -59,7 +59,7 @@
 
     <!-- Index Page -->
     <text key="index.title">Wiener Schnitzler – Schnitzlers Wien</text>
-    <text key="index.meta_description">Digitale Karte von Arthur Schnitzlers Aufenthalten in Wien (1862-1931). Über 47.000 georeferenzierte Aufenthalte an knapp 4950 Orten basierend auf Tagebuch und Korrespondenz. Ein Digital Humanities Projekt zur geografischen Verortung seiner Wege durch die Stadt.</text>
+    <text key="index.meta_description">Digitale Karte von Arthur Schnitzlers Aufenthalten in Wien (1862-1931). 47.061 georeferenzierte Aufenthalte an 4961 Orten basierend auf Tagebuch und Korrespondenz. Ein Digital Humanities Projekt zur geografischen Verortung seiner Wege durch die Stadt.</text>
     <text key="index.keywords">Arthur Schnitzler, Wien, Karte, Digital Humanities, Geolokalisierung, Literatur, Tagebuch, Georeferenzierung, Wiener Moderne, Kartierung</text>
     <text key="index.main_title">Wiener Schnitzler – Schnitzlers Wien</text>
     <text key="index.subtitle">Eine geografische Verortung durch Martin Anton Müller und Laura Untner</text>
@@ -68,7 +68,7 @@
     <text key="index.intro_text">Arthur Schnitzler wurde 1862 in Wien in der Praterstraße geboren und starb 1931 in der Sternwartestraße, kaum zehn Kilometer entfernt. Er verfasste erfolgreiche Dramen, Romane und Erzählungen, die meist in Wien angesiedelt sind. Die Stadt verließ er nur für Reisen und Sommeraufenthalte. Dank seines</text>
     <text key="index.intro_diary_link">Tagebuchs</text>
     <text key="index.intro_letters_link">Korrespondenz</text>
-    <text key="index.intro_text_continued">und weiterer Dokumente verzeichnen wir derzeit über 47.000 Aufenthalte an knapp 4950 Orten. Gegenwärtig gibt es für keine andere Person seiner Zeit so viele frei verfügbare und georeferenzierte Daten. Diese zeigen, wo Schnitzler sich bewegte, welche Häuser, Straßen, Stadtteile, Städte und Länder er kannte und welche ihm wichtig waren. Zugleich sieht man, wo er sich nie aufhielt.</text>
+    <text key="index.intro_text_continued">und weiterer Dokumente verzeichnen wir derzeit 47.061 Aufenthalte an 4961 Orten. Gegenwärtig gibt es für keine andere Person seiner Zeit so viele frei verfügbare und georeferenzierte Daten. Diese zeigen, wo Schnitzler sich bewegte, welche Häuser, Straßen, Stadtteile, Städte und Länder er kannte und welche ihm wichtig waren. Zugleich sieht man, wo er sich nie aufhielt.</text>
 
     <!-- Index Page: Cards -->
     <text key="index.card_days_aria">Zur Karte der Aufenthaltstage</text>
@@ -159,7 +159,7 @@
 
     <!-- gesamt.xsl - Map of stays -->
     <text key="gesamt.title">Karte der Aufenthaltstage | Wiener Schnitzler</text>
-    <text key="gesamt.meta_description">Interaktive Karte mit allen Aufenthaltstagen Arthur Schnitzlers nach Häufigkeit. Visualisierung der über 47.000 georeferenzierten Aufenthalte an knapp 4950 Orten.</text>
+    <text key="gesamt.meta_description">Interaktive Karte mit allen Aufenthaltstagen Arthur Schnitzlers nach Häufigkeit. Visualisierung der 47.061 georeferenzierten Aufenthalte an 4961 Orten.</text>
     <text key="gesamt.heading">Anzahl der Aufenthalte Schnitzlers</text>
     <text key="gesamt.legend_title">Aufenthaltstage</text>
     <text key="gesamt.legend_info">Die Farbe des Punkts zeigt die Zahl der insgesamt nachgewiesenen Aufenthaltstage an diesem Ort.</text>
@@ -172,7 +172,7 @@
 
     <!-- listplace.xsl - Places directory -->
     <text key="listplace.title">Verzeichnis der Aufenthaltsorte | Wiener Schnitzler</text>
-    <text key="listplace.meta_description">Durchsuchbares Verzeichnis aller knapp 4950 Aufenthaltsorte Arthur Schnitzlers mit Bewohnerinnen und Bewohnern, Koordinaten und Häufigkeiten.</text>
+    <text key="listplace.meta_description">Durchsuchbares Verzeichnis aller 4961 Aufenthaltsorte Arthur Schnitzlers mit Bewohnerinnen und Bewohnern, Koordinaten und Häufigkeiten.</text>
     <text key="listplace.table_placename">Ortsname</text>
     <text key="listplace.table_affiliations">Zugehörigkeiten</text>
     <text key="listplace.table_mentions">Erwähnungen</text>
