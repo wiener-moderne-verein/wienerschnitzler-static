@@ -72,7 +72,7 @@ function initializeMapLarge() {
 
   map = L.map('map-large').setView([48.2082, 16.3738], 5);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_26t5_1_97282cbb09835116399ba97f', {
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_26sm_2_0e50b9fd4fe72d9d8965bdb3', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
     subdomains: 'abcd',
     maxZoom: 18
