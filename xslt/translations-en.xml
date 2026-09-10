@@ -59,7 +59,7 @@
 
     <!-- Index Page -->
     <text key="index.title">Wiener Schnitzler – Schnitzler's Vienna</text>
-    <text key="index.meta_description">Digital map of Arthur Schnitzler's stays in Vienna (1862-1931). 47,061 georeferenced stays at 4,961 locations based on his diary and correspondence. A Digital Humanities project for the geographical mapping of his paths through the city.</text>
+    <text key="index.meta_description">Digital map of Arthur Schnitzler's stays in Vienna (1862-1931). {AUFENTHALTE_COUNT} georeferenced stays at {ORTE_COUNT} locations based on his diary and correspondence. A Digital Humanities project for the geographical mapping of his paths through the city.</text>
     <text key="index.keywords">Arthur Schnitzler, Vienna, map, Digital Humanities, geolocation, literature, diary, georeferencing, Viennese Modernism, mapping</text>
     <text key="index.main_title">Wiener Schnitzler – Schnitzler's Vienna</text>
     <text key="index.subtitle">A geographical mapping by Martin Anton Müller and Laura Untner</text>
@@ -68,7 +68,7 @@
     <text key="index.intro_text">Arthur Schnitzler was born in 1862 in Vienna on Praterstraße and died in 1931 on Sternwartestraße, barely ten kilometers away. He wrote successful plays, novels, and stories, most of which are set in Vienna. He only left the city for travels and summer stays. Thanks to his</text>
     <text key="index.intro_diary_link">diary</text>
     <text key="index.intro_letters_link">correspondence</text>
-    <text key="index.intro_text_continued">and other documents, we currently record 47,061 stays at 4,961 locations. Currently, there is no other person of his time with as much freely available and georeferenced data. This shows where Schnitzler moved, which houses, streets, districts, cities, and countries he knew, and which were important to him. At the same time, you can see where he never stayed.</text>
+    <text key="index.intro_text_continued">and other documents, we currently record {AUFENTHALTE_COUNT} stays at {ORTE_COUNT} locations. Currently, there is no other person of his time with as much freely available and georeferenced data. This shows where Schnitzler moved, which houses, streets, districts, cities, and countries he knew, and which were important to him. At the same time, you can see where he never stayed.</text>
 
     <!-- Index Page: Cards -->
     <text key="index.card_days_aria">To the map of days of stay</text>
@@ -159,7 +159,7 @@
 
     <!-- gesamt.xsl - Map of stays -->
     <text key="gesamt.title">Map of Days of Stay | Wiener Schnitzler</text>
-    <text key="gesamt.meta_description">Interactive map of all days Arthur Schnitzler stayed at locations, sorted by frequency. Visualization of 47,061 georeferenced stays at 4,961 locations.</text>
+    <text key="gesamt.meta_description">Interactive map of all days Arthur Schnitzler stayed at locations, sorted by frequency. Visualization of {AUFENTHALTE_COUNT} georeferenced stays at {ORTE_COUNT} locations.</text>
     <text key="gesamt.heading">Number of Schnitzler's Stays</text>
     <text key="gesamt.legend_title">Days of Stay</text>
     <text key="gesamt.legend_info">The color of the dot indicates the total number of documented days of stay at this location.</text>
@@ -172,7 +172,7 @@
 
     <!-- listplace.xsl - Places directory -->
     <text key="listplace.title">Directory of Locations | Wiener Schnitzler</text>
-    <text key="listplace.meta_description">Searchable directory of all 4,961 locations where Arthur Schnitzler stayed, with residents, coordinates, and frequencies.</text>
+    <text key="listplace.meta_description">Searchable directory of all {ORTE_COUNT} locations where Arthur Schnitzler stayed, with residents, coordinates, and frequencies.</text>
     <text key="listplace.table_placename">Place Name</text>
     <text key="listplace.table_affiliations">Affiliations</text>
     <text key="listplace.table_mentions">Mentions</text>

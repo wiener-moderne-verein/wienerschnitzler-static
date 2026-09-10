@@ -85,7 +85,7 @@
          </xsl:attribute>
          <head>
             <xsl:variable name="doc_title" select="local:translate('index.title')"/>
-            <xsl:variable name="doc_description" select="local:translate('index.meta_description')"/>
+            <xsl:variable name="doc_description" select="local:translate-with-counts('index.meta_description')"/>
             <xsl:variable name="page_filename">
                <xsl:choose>
                   <xsl:when test="$language = 'en'">index-en.html</xsl:when>
@@ -149,7 +149,7 @@
                            <xsl:value-of select="local:translate('index.intro_letters_link')"/>
                         </a>
                         <xsl:text> </xsl:text>
-                        <xsl:value-of select="local:translate('index.intro_text_continued')"/>
+                        <xsl:value-of select="local:translate-with-counts('index.intro_text_continued')"/>
                      </p>
                   </div>
                </div>

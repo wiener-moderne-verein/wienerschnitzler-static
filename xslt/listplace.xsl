@@ -44,7 +44,7 @@
 
     <xsl:template match="/">
         <xsl:variable name="doc_title" select="local:translate('listplace.title')"/>
-        <xsl:variable name="doc_description" select="local:translate('listplace.meta_description')"/>
+        <xsl:variable name="doc_description" select="local:translate-with-counts('listplace.meta_description')"/>
         <xsl:variable name="page_filename">
             <xsl:choose>
                 <xsl:when test="$language = 'en'">listplace-en.html</xsl:when>

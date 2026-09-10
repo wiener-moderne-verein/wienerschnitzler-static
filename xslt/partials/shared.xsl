@@ -22,6 +22,15 @@
         </xsl:choose>
     </xsl:function>
 
+    <!-- Like local:translate, but substitutes {ORTE_COUNT}/{AUFENTHALTE_COUNT}
+         placeholders with the live place/stay counts from params.xsl. -->
+    <xsl:function name="local:translate-with-counts" as="xs:string">
+        <xsl:param name="key" as="xs:string"/>
+        <xsl:variable name="text" select="local:translate($key)"/>
+        <xsl:variable name="text" select="replace($text, '\{ORTE_COUNT\}', $place_count_formatted)"/>
+        <xsl:value-of select="replace($text, '\{AUFENTHALTE_COUNT\}', $stay_count_formatted)"/>
+    </xsl:function>
+
     <xsl:function name="local:makeId" as="xs:string">
         <xsl:param name="currentNode" as="node()"/>
         <xsl:variable name="nodeCurrNr">

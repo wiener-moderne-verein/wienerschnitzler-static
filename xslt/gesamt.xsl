@@ -19,7 +19,7 @@
                 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
                 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
                 <xsl:variable name="doc_title" select="local:translate('gesamt.title')"/>
-                <xsl:variable name="doc_description" select="local:translate('gesamt.meta_description')"/>
+                <xsl:variable name="doc_description" select="local:translate-with-counts('gesamt.meta_description')"/>
                 <xsl:variable name="page_filename">
                     <xsl:choose>
                         <xsl:when test="$language = 'en'">gesamt-en.html</xsl:when>
