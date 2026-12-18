@@ -42,15 +42,18 @@ const inVienna = f => {
   return lat >= VIENNA.latMin && lat <= VIENNA.latMax && lon >= VIENNA.lonMin && lon <= VIENNA.lonMax;
 };
 
-// GeoNames-Featureklasse aus dem abbr-Feld, z. B. "Wohngebäude (K.WHS)" -> "K", "P.PPL" -> "P"
+// GeoNames-Featureklasse aus dem abbr-Feld, z. B. "S.HSE" -> "S", "P.PPL" -> "P".
+// Typen ohne GeoNames-Code haben dort nur ihre Bezeichnung (z. B. "Kaffeehaus") -> ""
 const featureClass = f => {
   const abbr = f.properties?.abbr || '';
-  const m = abbr.match(/(?:^|[ (])([A-Z])\.[A-Z0-9]+/);
+  const m = abbr.match(/^([A-Z])\.[A-Z0-9]+/);
   return m ? m[1] : '';
 };
-// P = besiedelte Orte, A = Verwaltungsgebiete, T/H/N/L = Naturräume
+// P = besiedelte Orte, A = Verwaltungsgebiete, T/H/V/L = Naturräume
 const SETTLEMENT_CLASSES = ['P', 'A'];
-const NATURE_CLASSES = ['T', 'H', 'N', 'L'];
+const NATURE_CLASSES = ['T', 'H', 'V', 'L'];
+// Park, Vergnügungspark und Hafen gehören bei GeoNames zu L, sind hier aber Einzelorte
+const L_DETAIL_CODES = ['L.PRK', 'L.AMUS', 'L.PRT'];
 
 const PALETTE = [
   '#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b',
@@ -155,6 +158,7 @@ function drawPlacesChart(mode) {
     // Wien selbst und seine Bezirke würden die Skala sprengen, daher
     // im Ortschaften-Modus nur Ziele außerhalb Wiens
     if (mode === 'settlement') return SETTLEMENT_CLASSES.includes(cls) && !inVienna(f);
+    if (L_DETAIL_CODES.includes(f.properties?.abbr)) return true;
     return !SETTLEMENT_CLASSES.includes(cls) && !NATURE_CLASSES.includes(cls);
   });
   const top = filtered

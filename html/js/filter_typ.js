@@ -151,8 +151,9 @@ export function createFilterType(features) {
         const typeButtons = filter.querySelectorAll('.type-button');
 
         typeButtons.forEach(button => {
+            // Deutsche Bezeichnung und angezeigte (ggf. übersetzte) Beschriftung durchsuchen
             const type = button.dataset.type.toLowerCase();
-            if (type.includes(searchTerm)) {
+            if (type.includes(searchTerm) || button.innerText.toLowerCase().includes(searchTerm)) {
                 button.style.display = '';
             } else {
                 button.style.display = 'none';
