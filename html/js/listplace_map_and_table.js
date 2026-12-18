@@ -61,7 +61,11 @@ function init_map_from_rows(rows, markers) {
     let coordinate_key = get_coordinate_key_from_row_data(row_data);
     // Support both German and English field names
     let placeName = row_data.Ortsname || row_data['Place Name'];
-    var marker = L.marker(new L.LatLng(row_data.lat, row_data.lng), { title: placeName });
+    var marker = L.marker(new L.LatLng(row_data.lat, row_data.lng), { title: placeName, alt: placeName });
+    // Leaflet erzeugt das Icon bei jedem Hinzufügen neu, daher hier und nicht einmalig
+    marker.on("add", function () {
+      this.getElement().setAttribute("aria-label", placeName);
+    });
     marker.bindPopup(get_popup_label_string_html(row_data));
     markers.addLayer(marker);
     existing_icons_by_coordinates[coordinate_key] = marker;
@@ -221,7 +225,11 @@ function build_map_and_table(map_cfg, table_cfg, wms_cfg = null, tms_cfg = null)
     }
     
     // this has to happen here, in case historical map gets added
-    L.control.layers(null, overlay_control).addTo(map);
+    let layers_control = L.control.layers(null, overlay_control).addTo(map);
+    let layers_toggle = layers_control.getContainer().querySelector(".leaflet-control-layers-toggle");
+    let layers_label = document.documentElement.lang === "en" ? "Map layers" : "Kartenebenen";
+    layers_toggle.title = layers_label;
+    layers_toggle.setAttribute("aria-label", layers_label);
     markers.addTo(map);
 
     fetch_tabulatordata_and_build_table(map_cfg, map, table_cfg, markers);
