@@ -31,7 +31,7 @@ const columns = [
   {
     headerFilter: "input",
     headerFilterParams: {
-      "aria-label": "Filter place name"
+      elementAttributes: { "aria-label": "Filter place name" }
     },
     title: "Place Name",
     field: "Place Name",
@@ -41,7 +41,7 @@ const columns = [
   {
     headerFilter: "input",
     headerFilterParams: {
-      "aria-label": "Filter affiliations"
+      elementAttributes: { "aria-label": "Filter affiliations" }
     },
     title: "Affiliations",
     field: "Affiliations",
@@ -51,7 +51,7 @@ const columns = [
   {
     headerFilter: "input",
     headerFilterParams: {
-      "aria-label": "Filter mentions"
+      elementAttributes: { "aria-label": "Filter mentions" }
     },
     title: "Mentions",
     field: "Mentions",
@@ -61,7 +61,7 @@ const columns = [
   {
     headerFilter: "input",
     headerFilterParams: {
-      "aria-label": "Filter type"
+      elementAttributes: { "aria-label": "Filter type" }
     },
     title: "Type",
     field: "Type",
@@ -71,7 +71,7 @@ const columns = [
   {
     headerFilter: "input",
     headerFilterParams: {
-      "aria-label": "Filter place of residence and work"
+      elementAttributes: { "aria-label": "Filter place of residence and work" }
     },
     title: "Place of Residence and Work",
     field: "Place of Residence and Work",
