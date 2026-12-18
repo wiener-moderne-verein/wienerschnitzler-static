@@ -107,10 +107,9 @@ function populateMapFromTable(
       
       table.on("dataFiltered", function (filters, rows) {
         try {
-          // Show all filtered data on map, not just current page
-          let filtered_data = this.getData("active");
-          let filtered_rows = filtered_data.map(data => ({getData: () => data}));
-          init_map_from_rows(filtered_rows, markers);
+          // Show all filtered rows on map, not just current page.
+          // Use the rows passed in: getData("active") still returns the previous state here
+          existing_markers_by_coordinates = init_map_from_rows(rows, markers);
           if (markers.getLayers().length > 0) {
             map.fitBounds(markers.getBounds());
           }
