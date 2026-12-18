@@ -16,15 +16,11 @@
     <xsl:variable name="place_types" select="document('../data/indices/ortstypen.xml')"/>
 
     <!-- Function to translate place type.
-         entity_type_literal may contain "German English" concatenated (e.g. "Wohngebäude Residential building"),
-         so we match by prefix against the German name in ortstypen.xml. -->
+         entity_type_literal contains the German label from PMB (e.g. "Wohngebäude"),
+         which is looked up in ortstypen.xml. -->
     <xsl:function name="local:translate-place-type" as="xs:string">
         <xsl:param name="raw" as="xs:string"/>
-        <xsl:variable name="match" select="$place_types//item[
-            starts-with($raw, name[@xml:lang='de']) and
-            (string-length($raw) = string-length(name[@xml:lang='de']) or
-             substring($raw, string-length(name[@xml:lang='de']) + 1, 1) = ' ')
-        ][1]"/>
+        <xsl:variable name="match" select="$place_types//item[name[@xml:lang='de'] = $raw][1]"/>
         <xsl:choose>
             <xsl:when test="$match">
                 <xsl:choose>
