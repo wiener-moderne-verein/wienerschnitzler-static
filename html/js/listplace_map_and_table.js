@@ -40,25 +40,25 @@ function zoom_to_point_from_row_data(
   row_data,
   map,
   zoom,
-  existing_markers_by_coordinates
+  existing_markers_by_id,
+  markers
 ) {
-  let coordinate_key = get_coordinate_key_from_row_data(row_data);
-  let marker = existing_markers_by_coordinates[coordinate_key];
-  marker.openPopup();
-  map.flyTo([row_data.lat, row_data.lng], zoom);
-}
-
-function get_coordinate_key_from_row_data(row_data) {
-  return row_data.lat + row_data.lng;
+  let marker = existing_markers_by_id[row_data.linkToEntity];
+  if (map.getZoom() < zoom) {
+    map.setView(marker.getLatLng(), zoom, { animate: false });
+  }
+  // The popup can only open once the marker is no longer hidden in a cluster
+  markers.zoomToShowLayer(marker, function () {
+    marker.openPopup();
+  });
 }
 
 function init_map_from_rows(rows, markers) {
   console.log("populating map with icons");
-  let existing_icons_by_coordinates = {};
+  let existing_icons_by_id = {};
   markers.clearLayers()
   rows.forEach((row) => {
     let row_data = row.getData();
-    let coordinate_key = get_coordinate_key_from_row_data(row_data);
     // Support both German and English field names
     let placeName = row_data.Ortsname || row_data['Place Name'];
     var marker = L.marker(new L.LatLng(row_data.lat, row_data.lng), { title: placeName, alt: placeName });
@@ -68,9 +68,9 @@ function init_map_from_rows(rows, markers) {
     });
     marker.bindPopup(get_popup_label_string_html(row_data));
     markers.addLayer(marker);
-    existing_icons_by_coordinates[coordinate_key] = marker;
+    existing_icons_by_id[row_data.linkToEntity] = marker;
   });
-  return existing_icons_by_coordinates;
+  return existing_icons_by_id;
 }
 
 function toggle_marker_visibility(marker) {
@@ -100,7 +100,7 @@ function populateMapFromTable(
       // Use getData() to get all data, not just visible rows
       let all_data = this.getData();
       let all_rows = all_data.map(data => ({getData: () => data}));
-      var existing_markers_by_coordinates = init_map_from_rows(
+      var existing_markers_by_id = init_map_from_rows(
         all_rows,
         markers
       );
@@ -109,7 +109,7 @@ function populateMapFromTable(
         try {
           // Show all filtered rows on map, not just current page.
           // Use the rows passed in: getData("active") still returns the previous state here
-          existing_markers_by_coordinates = init_map_from_rows(rows, markers);
+          existing_markers_by_id = init_map_from_rows(rows, markers);
           if (markers.getLayers().length > 0) {
             map.fitBounds(markers.getBounds());
           }
@@ -126,7 +126,8 @@ function populateMapFromTable(
             row_data,
             map,
             on_row_click_zoom,
-            existing_markers_by_coordinates
+            existing_markers_by_id,
+            markers
           );
         } catch (err) {
           console.error("Error in rowClick handler:", err);
