@@ -32,10 +32,10 @@ function getYearFromUrl() {
 }
 
 // Funktion zum Laden von GeoJSON basierend auf einem Jahr
-let requestedYear = null; // zuletzt angefordertes Jahr; verspätete Antworten werden verworfen
+let latestRequest = 0; // Antworten auf ältere Anfragen werden verworfen
 
 function loadGeoJsonByYear(year) {
-    requestedYear = year;
+    const request = ++latestRequest;
     showNoDataNotice(false);
     const url = `${DATA_BASE_URL}/geojson/${year}.geojson`;
 
@@ -44,13 +44,13 @@ function loadGeoJsonByYear(year) {
     fetch(url)
         .then(response => {
             if (!response.ok) {
-                if (year === requestedYear) showNoDataNotice(true);
+                if (request === latestRequest) showNoDataNotice(true);
                 throw new Error(`GeoJSON für ${year} nicht gefunden.`);
             }
             return response.json();
         })
         .then(data => {
-            if (year !== requestedYear) return;
+            if (request !== latestRequest) return;
             if (!data.features || data.features.length === 0) {
                 console.warn(`Keine gültigen Features für ${year} gefunden.`);
                 showNoDataNotice(true);

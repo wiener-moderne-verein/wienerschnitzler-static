@@ -10,10 +10,10 @@ let lineLayer;
 let lineRequestId = 0; // Laufende Nummer, um verspätete Antworten zu erkennen
 
 // Funktion zum Laden der Punktdaten basierend auf einer Dekade
-let requestedDecade = null; // zuletzt angeforderte Dekade; verspätete Antworten werden verworfen
+let latestRequest = 0; // Antworten auf ältere Anfragen werden verworfen
 
 function loadGeoJsonByDecade(decade) {
-    requestedDecade = decade;
+    const request = ++latestRequest;
     const startYear = decade;
     const endYear = parseInt(decade, 10) + 9;
     const url = `${DATA_BASE_URL}/geojson/${encodeURIComponent(startYear)}-${encodeURIComponent(endYear)}.geojson`;
@@ -28,7 +28,7 @@ function loadGeoJsonByDecade(decade) {
             return response.json();
         })
         .then(data => {
-            if (decade !== requestedDecade) return;
+            if (request !== latestRequest) return;
             // 🔁 Features nach importance aufsteigend sortieren (weniger wichtig zuerst)
             data.features.sort((a, b) => {
                 const impA = a.properties?.importance ?? 0;
@@ -229,7 +229,8 @@ document.getElementById('next-decade').addEventListener('click', function () {
 // Überwache Änderungen am URL-Fragment
 window.addEventListener('hashchange', function () {
     const decade = getDecadeFromUrl();
-    if (decade) {
+    // Nach Blättern oder Auswahl ist die Dekade bereits geladen
+    if (decade && decade !== document.getElementById('decade-input').value) {
         setDecadeAndLoad(decade);
     }
 });

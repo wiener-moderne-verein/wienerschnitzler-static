@@ -15,10 +15,10 @@ if (!map) {
   initializeMapLarge();
 }
 
-let requestedMonth = null; // zuletzt angeforderter Monat; verspätete Antworten werden verworfen
+let latestRequest = 0; // Antworten auf ältere Anfragen werden verworfen
 
 function loadGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
-    requestedMonth = month;
+    const request = ++latestRequest;
     showNoDataNotice(false);
     const url = `${DATA_BASE_URL}/geojson/${month}.geojson`;
 
@@ -27,12 +27,12 @@ function loadGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
 
     fetch(url).then(response => {
         if (!response.ok) {
-            if (month === requestedMonth) showNoDataNotice(true);
+            if (request === latestRequest) showNoDataNotice(true);
             throw new Error(`GeoJSON für ${month} nicht gefunden.`);
         }
         return response.json();
     }).then(data => {
-        if (month !== requestedMonth) return;
+        if (request !== latestRequest) return;
         if (data.features.length === 0) {
              showNoDataNotice(true);
              return; // Frühzeitig beenden, wenn keine Features da sind

@@ -29,11 +29,18 @@ function ensureViennaVisible(map) {
 
 /**
  * Passt den Ausschnitt an die Orte eines Zeitraums an. Ist ein Stadtplan gewählt und
- * berührt der Zeitraum Wien, bleibt der Ausschnitt stehen, damit der Plan sichtbar bleibt.
+ * berührt der Zeitraum Wien, wird nur der Wiener Teil gezeigt, damit der Plan sichtbar bleibt.
  */
 export function showPlaces(map, bounds) {
-  if (map.options.historicMap && bounds.intersects(VIENNA)) ensureViennaVisible(map);
-  else map.fitBounds(bounds);
+  const vienna = L.latLngBounds(VIENNA);
+  if (!map.options.historicMap || !bounds.intersects(vienna)) {
+    map.fitBounds(bounds);
+    return;
+  }
+  map.fitBounds([
+    [Math.max(bounds.getSouth(), vienna.getSouth()), Math.max(bounds.getWest(), vienna.getWest())],
+    [Math.min(bounds.getNorth(), vienna.getNorth()), Math.min(bounds.getEast(), vienna.getEast())]
+  ], { maxZoom: 17 });
 }
 
 /** Ergänzt ein Auswahlfeld für die Stadtpläne; die Auswahl steht als ?karte=1904 in der URL. */
