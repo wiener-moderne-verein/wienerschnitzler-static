@@ -1016,6 +1016,19 @@ ul {
 .navbar .place-search {
     margin: 0 8px;
 }
+.place-search input {
+    padding-right: 42px;
+}
+.place-search-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 100%;
+    border: 0;
+    background: none;
+    color: var(--projektfarbe);
+}
 .place-search-list {
     position: absolute;
     z-index: 1100; /* über den Bedienelementen der Karte */

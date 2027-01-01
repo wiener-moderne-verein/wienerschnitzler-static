@@ -55,6 +55,7 @@
 
     <!-- Suche -->
     <text key="search.placeholder">Ort, Person oder Datum</text>
+    <text key="search.button">Suchen</text>
     <text key="search.label">Nach Ort, Bewohner:in oder Datum suchen</text>
 
     <!-- Navigation: Language -->
