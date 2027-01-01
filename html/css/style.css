@@ -814,23 +814,30 @@ ul {
 }
 
 /* Knöpfe für Kartenausschnitte */
+/* Kacheln minimal überlappen lassen: sonst helle Linien bei gebrochenen Zoomstufen */
+#map-large .leaflet-tile-pane .leaflet-tile {
+    width: 256.5px !important;
+    height: 256.5px !important;
+    mix-blend-mode: normal !important;
+}
 .region-control {
     display: flex;
     background: white;
 }
 .region-control button {
-    min-height: 32px;
+    min-height: 36px;
     padding: 4px 10px;
     border: 0;
-    border-right: 1px solid #ccc;
-    background: white;
-    color: #212529;
+    border-right: 1px solid rgba(255, 255, 255, 0.5);
+    background: var(--projektfarbe);
+    color: white;
+    font-size: 0.875rem;
 }
 .region-control button:last-child {
     border-right: 0;
 }
 .region-control button:hover {
-    background: #f1ead7;
+    background: #412a02;
 }
 
 /*  Navigationsbuttons */
