@@ -218,6 +218,17 @@
                      <xsl:with-param name="text_after">.</xsl:with-param>
                   </xsl:call-template>
 
+                  <!-- Card: Spaziergänge -->
+                  <xsl:call-template name="index-card">
+                     <xsl:with-param name="href">spaziergaenge.html</xsl:with-param>
+                     <xsl:with-param name="aria_key">index.card_walks_aria</xsl:with-param>
+                     <xsl:with-param name="img_src">images/index/spaziergaenge.png</xsl:with-param>
+                     <xsl:with-param name="img_alt_key">index.card_walks_img_alt</xsl:with-param>
+                     <xsl:with-param name="text_before_key">index.card_walks_text</xsl:with-param>
+                     <xsl:with-param name="link_text_key">index.card_walks_link</xsl:with-param>
+                     <xsl:with-param name="text_after" select="concat(' ', local:translate('index.card_walks_text_after'))"/>
+                  </xsl:call-template>
+
                   <!-- Card: Schnitzler und ich -->
                   <xsl:call-template name="index-card">
                      <xsl:with-param name="href">schnitzler-und-ich.html</xsl:with-param>

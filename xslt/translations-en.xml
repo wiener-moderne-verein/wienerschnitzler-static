@@ -20,6 +20,7 @@
     <text key="nav.places.directory">Directory</text>
     <text key="nav.places.missing">Unidentified Places</text>
     <text key="nav.places.schnitzler_and_me">Schnitzler and Me</text>
+    <text key="nav.places.walks">Walks</text>
     <text key="nav.places.kepler">Kepler.gl</text>
 
     <!-- Navigation: Zeiträume -->
@@ -100,6 +101,12 @@
     <text key="index.card_missing_text">We didn't always succeed. Here are currently</text>
     <text key="index.card_missing_link">unidentified places</text>
 
+    <text key="index.card_walks_aria">Go to the walks</text>
+    <text key="index.card_walks_img_alt">Map of central Vienna with eight numbered stops connected by a dashed line</text>
+    <text key="index.card_walks_text">Coffee houses, theatres, neighbours: four</text>
+    <text key="index.card_walks_link">walks</text>
+    <text key="index.card_walks_text_after">through Schnitzler’s Vienna.</text>
+
     <text key="index.card_schnitzler_and_me_aria">To Schnitzler and Me</text>
     <text key="index.card_schnitzler_and_me_img_alt">Interactive feature to calculate at which location Schnitzler was closest to you in time</text>
     <text key="index.card_schnitzler_and_me_text">Where you were closest to Schnitzler can be queried via</text>
@@ -166,6 +173,21 @@
     <!-- Aria Labels -->
     <text key="aria.main_navigation">Main navigation</text>
     <text key="aria.opens_new_window">opens in new window</text>
+
+    <!-- Walks -->
+    <text key="walks.title">Walks through Schnitzler’s Vienna</text>
+    <text key="walks.meta_description">Four walks through Arthur Schnitzler’s Vienna: coffee houses, theatres, homes and his neighbours in the Cottage quarter, with maps and diary references.</text>
+    <text key="walks.intro">Four routes through the city, compiled from the data on Schnitzler’s stays and from his diary. Each stop tells the story of one particular day.</text>
+    <text key="walks.stops">stops</text>
+    <text key="walks.all">All walks</text>
+    <text key="walks.map_label">Map showing the stops of the walk</text>
+    <text key="walks.show_on_map">Show on map</text>
+    <text key="walks.day_map">Map for this day</text>
+    <text key="walks.diary">Diary (in German)</text>
+    <text key="walks.one_day">1 day of stay</text>
+    <text key="walks.days">days of stay</text>
+    <text key="walks.distance_note">Distances are as the crow flies; walking takes a little longer. The line on the map only shows the order of the stops. Not every building still exists.</text>
+    <text key="walks.source_note">The texts are based on Arthur Schnitzler’s diary.</text>
 
     <!-- gesamt.xsl - Map of stays -->
     <text key="gesamt.title">Map of Days of Stay | Wiener Schnitzler</text>

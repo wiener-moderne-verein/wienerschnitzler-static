@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Inhalt der Spaziergänge. Daraus erzeugt spaziergaenge.xsl die Übersicht und je Spaziergang eine Seite.
+
+     walk/@id       Dateiname: spaziergang-{id}.html
+     stop/@place    PMB-Nummer des Orts; Koordinaten und Aufenthaltstage kommen aus den Projektdaten.
+                    Mehrere Nummern (mit Leerzeichen), wenn eine Adresse mehrere Datensätze hat:
+                    Die Tage werden zusammengezählt, Koordinaten und Link kommen vom ersten.
+     stop/@day      Tag, von dem der Text erzählt (verlinkt Tageskarte und Tagebuch);
+                    diary="no", wenn es an diesem Tag keinen Tagebucheintrag gibt
+     stop/name      nur nötig, wenn ein kürzerer Name als in den Daten stehen soll
+     Die Reihenfolge der stop-Elemente ist die Reihenfolge des Wegs. -->
+<walks>
+    <walk id="kaffeehaeuser">
+        <title xml:lang="de">Schnitzlers Kaffeehäuser</title>
+        <title xml:lang="en">Schnitzler’s coffee houses</title>
+        <intro xml:lang="de">Von der Universität über die Herrengasse zum Kärntner Ring: acht Kaffeehäuser, in denen Schnitzler spielte, vorlas und Freunde traf.</intro>
+        <intro xml:lang="en">From the university along Herrengasse to Kärntner Ring: eight coffee houses where Schnitzler played cards, read from his work and met friends.</intro>
+        <stop place="pmb104" day="1889-09-20">
+            <text xml:lang="de">Erst die Oper, dann das Café Arkaden und Poker: So endet für Schnitzler der 20. September 1889. An anderen Abenden spielte er hier Billard.</text>
+            <text xml:lang="en">First the opera, then Café Arkaden and poker: this is how 20 September 1889 ended for Schnitzler. On other evenings he played billiards here.</text>
+        </stop>
+        <stop place="pmb249570" day="1921-10-07">
+            <text xml:lang="de">Das Landtmann kommt in den Daten selten vor. Am 7. Oktober 1921 trifft Schnitzler hier einen Besucher aus Bukarest, der den „Reigen“ für Rumänien erworben hat.</text>
+            <text xml:lang="en">The Landtmann rarely appears in the data. On 7 October 1921 Schnitzler met a visitor from Bucharest here who had acquired “Reigen” (La Ronde) for Romania.</text>
+        </stop>
+        <stop place="pmb262" day="1882-08-31">
+            <text xml:lang="de">Am 31. August 1882 liest der zwanzigjährige Medizinstudent hier Bekannten vor: ungefähr zwei Dutzend Gedichte, Teile einer „Novellette in Versen“ und den ersten Akt eines Schauspiels.</text>
+            <text xml:lang="en">On 31 August 1882 the twenty-year-old medical student read to acquaintances here: about two dozen poems, parts of a novella in verse and the first act of a play.</text>
+        </stop>
+        <stop place="pmb34" day="1897-01-20">
+            <text xml:lang="de">Hier traf Schnitzler Hugo von Hofmannsthal, Felix Salten und Richard Beer-Hofmann. Am 20. Jänner 1897 notiert er den „Schlussabend“ des Cafés. Salten gab an diesem Abend einem anderen Gast eine Ohrfeige.</text>
+            <text xml:lang="en">This is where Schnitzler met Hugo von Hofmannsthal, Felix Salten and Richard Beer-Hofmann. On 20 January 1897 he noted the café’s closing night. That evening Salten slapped another guest in the face.</text>
+        </stop>
+        <stop place="pmb819" day="1910-12-27">
+            <text xml:lang="de">Am 27. Dezember 1910 kommt Schnitzler her, „seit Jahren nicht“ mehr dagewesen, um Hofmannsthal zu treffen. Er gibt ihm Hinweise zum „Jungen Medardus“ mit, die für Max Reinhardt bestimmt sind.</text>
+            <text xml:lang="en">On 27 December 1910 Schnitzler came here for the first time in years to meet Hofmannsthal. He gave him instructions about “Der junge Medardus” to pass on to Max Reinhardt.</text>
+        </stop>
+        <stop place="pmb49" day="1892-11-01">
+            <text xml:lang="de">Am 1. November 1892 bespricht Schnitzler hier mit Freunden, darunter Hofmannsthal und Beer-Hofmann, eine eigene Novelle. Ein Vorschlag für den Titel lautet „Der unphilosophische Tod“.</text>
+            <text xml:lang="en">On 1 November 1892 Schnitzler discussed one of his novellas here with friends, among them Hofmannsthal and Beer-Hofmann. One suggestion for the title was “Der unphilosophische Tod” (The Unphilosophical Death).</text>
+        </stop>
+        <stop place="pmb186613" day="1889-05-31">
+            <name>Café Parsifal</name>
+            <text xml:lang="de">Hierher kam Schnitzler vor allem zum Pokern. Am 31. Mai 1889 klagt er über „das ewige Pech“. Er verliere „beinahe constant“.</text>
+            <text xml:lang="en">Schnitzler came here mainly to play poker. On 31 May 1889 he complained of his eternal bad luck: he was losing almost constantly.</text>
+        </stop>
+        <stop place="pmb43" day="1931-10-04">
+            <text xml:lang="de">Kein anderes Wiener Kaffeehaus ist in den Daten öfter belegt. Am 4. Oktober 1931, gut zwei Wochen vor seinem Tod, ist Schnitzler mit Clara Katharina Pollaczek hier. Am selben Tag sehen sie im Kino „Entehrt“ mit Marlene Dietrich.</text>
+            <text xml:lang="en">No other Viennese coffee house appears more often in the data. On 4 October 1931, a little over two weeks before his death, Schnitzler was here with Clara Katharina Pollaczek. The same day they saw “Dishonored” with Marlene Dietrich at the cinema.</text>
+        </stop>
+    </walk>
+
+    <walk id="theater">
+        <title xml:lang="de">Premieren und Theaterabende</title>
+        <title xml:lang="en">Premieres and evenings at the theatre</title>
+        <intro xml:lang="de">Acht Bühnen zwischen Wienzeile und Praterstraße. Fünf der acht Abende gelten eigenen Stücken, und das Tagebuch verrät, wie es Schnitzler dabei ging.</intro>
+        <intro xml:lang="en">Eight theatres between the Wienzeile and Praterstraße. On five of the eight evenings one of his own plays was performed, and the diary reveals how Schnitzler felt about it.</intro>
+        <stop place="pmb37" day="1906-05-04">
+            <text xml:lang="de">Das Berliner Lessingtheater eröffnet am 4. Mai 1906 sein Gastspiel mit Schnitzlers Einakter „Der Puppenspieler“. Das Publikum ruft nach ihm, er erscheint nicht. Die Aufnahme nennt er „flau“, das Stück „ein schwaches Ding“.</text>
+            <text xml:lang="en">On 4 May 1906 the Lessingtheater from Berlin opened its guest season with Schnitzler’s one-act play “Der Puppenspieler”. The audience called for him, but he did not appear. He found the reception lukewarm and the play weak.</text>
+        </stop>
+        <stop place="pmb20" day="1893-12-01">
+            <text xml:lang="de">Premiere von „Das Märchen“ am 1. Dezember 1893. Nach dem zweiten Akt wird Schnitzler mehrmals gerufen, nach dem dritten wird viel gezischt, und der eiserne Vorhang fällt rasch.</text>
+            <text xml:lang="en">Premiere of “Das Märchen” on 1 December 1893. After the second act Schnitzler was called on stage several times; after the third there was much hissing, and the safety curtain came down quickly.</text>
+        </stop>
+        <stop place="pmb40" day="1928-05-07">
+            <text xml:lang="de">Am 7. Mai 1928 sieht Schnitzler „Iphigenie“ in der Inszenierung seines Freundes Richard Beer-Hofmann. Helene Thimig findet er „außerordentlich“, Alexander Moissi als Orest „widerwärtig“.</text>
+            <text xml:lang="en">On 7 May 1928 Schnitzler saw “Iphigenie” directed by his friend Richard Beer-Hofmann. He thought Helene Thimig extraordinary and Alexander Moissi as Orestes repulsive.</text>
+        </stop>
+        <stop place="pmb14" day="1895-10-09">
+            <text xml:lang="de">Kein Theater hat Schnitzler öfter besucht. Am 9. Oktober 1895 wird hier „Liebelei“ uraufgeführt. Alle gratulieren, doch er hat „nicht die Empfindung eines Erfolgs“.</text>
+            <text xml:lang="en">Schnitzler went to no other theatre more often. “Liebelei” had its world premiere here on 9 October 1895. Everyone congratulated him, yet it did not feel like a success to him.</text>
+        </stop>
+        <stop place="pmb185621" day="1880-01-07">
+            <name xml:lang="de">Altes Burgtheater</name>
+            <name xml:lang="en">Old Burgtheater</name>
+            <text xml:lang="de">Bis 1888 spielte das Burgtheater am Michaelerplatz. Im Jänner 1880 geht der siebzehnjährige Schnitzler eine Woche lang regelmäßig in einen Shakespeare-Zyklus. Seine Freundin Fanny ist eifersüchtig: „Du lebst mehr in ihnen, als bei mir.“</text>
+            <text xml:lang="en">Until 1888 the Burgtheater stood on Michaelerplatz. In January 1880 the seventeen-year-old Schnitzler spent a week attending a Shakespeare cycle here. His girlfriend Fanny was jealous: he lived more in the plays than with her, she said.</text>
+        </stop>
+        <stop place="pmb19" day="1893-04-22">
+            <text xml:lang="de">Im Ronacher verbrachte Schnitzler viele Abende mit Freunden. Am 22. April 1893 ist er mit Richard Beer-Hofmann, Felix Salten und Richard Specht hier, nach einem Tag voll Wut über eine untreue Geliebte.</text>
+            <text xml:lang="en">Schnitzler spent many evenings at the Ronacher with friends. On 22 April 1893 he was here with Richard Beer-Hofmann, Felix Salten and Richard Specht, after a day of anger about an unfaithful lover.</text>
+        </stop>
+        <stop place="pmb633" day="1921-02-01">
+            <name>Kammerspiele</name>
+            <text xml:lang="de">Wiener Premiere des „Reigen“ am 1. Februar 1921. Anfangs schweigt das Publikum, gegen Schluss wird der Beifall immer lebhafter. Zwei Wochen später erfährt Schnitzler, dass der Direktor einen anonymen Drohbrief erhalten hat.</text>
+            <text xml:lang="en">Vienna premiere of “Reigen” (La Ronde) on 1 February 1921. At first the audience was silent, but towards the end the applause grew livelier. Two weeks later Schnitzler learned that the director had received an anonymous threat.</text>
+        </stop>
+        <stop place="pmb118" day="1898-02-04">
+            <text xml:lang="de">Wiener Premiere von „Freiwild“ am 4. Februar 1898. Nach dem zweiten und dritten Akt wird Schnitzler oft gerufen, danach hat er „Katzenjammer; wie immer nach Premièren“.</text>
+            <text xml:lang="en">Vienna premiere of “Freiwild” on 4 February 1898. Schnitzler was called on stage many times after the second and third acts. Afterwards he felt low, as he always did after premieres.</text>
+        </stop>
+    </walk>
+
+    <walk id="wohnungen">
+        <title xml:lang="de">Von der Praterstraße in die Sternwartestraße</title>
+        <title xml:lang="en">From Praterstraße to Sternwartestraße</title>
+        <intro xml:lang="de">Sieben Adressen, an denen Schnitzler wohnte, vom Geburtshaus bis zum eigenen Haus, in der Reihenfolge seines Lebens. Der Weg ist lang; zwischen Frankgasse und Edmund-Weiß-Gasse lohnt sich die Straßenbahn.</intro>
+        <intro xml:lang="en">Seven addresses where Schnitzler lived, from the house of his birth to the house he owned, in the order of his life. It is a long way; consider taking the tram between Frankgasse and Edmund-Weiß-Gasse.</intro>
+        <stop place="pmb168783" day="1862-05-15" diary="no">
+            <text xml:lang="de">Hier kommt Arthur Schnitzler am 15. Mai 1862 zur Welt. Die Adresse lautete damals Jägerzeile 16.</text>
+            <text xml:lang="en">Arthur Schnitzler was born here on 15 May 1862. At the time the address was Jägerzeile 16.</text>
+        </stop>
+        <stop place="pmb168765 pmb168768" day="1888-10-19">
+            <name>Burgring 1</name>
+            <text xml:lang="de">Hier wohnte und ordinierte der Vater Johann Schnitzler. Am 19. Oktober 1888 notiert der Sohn „Meine neue Wohnung“: Er hat nun im selben Haus eigene Räume.</text>
+            <text xml:lang="en">Schnitzler’s father Johann lived and practised medicine here. On 19 October 1888 the son noted “my new apartment”: he now had rooms of his own in the same building.</text>
+        </stop>
+        <stop place="pmb167789" day="1889-12-03">
+            <name>Bösendorferstraße 11</name>
+            <text xml:lang="de">„Umzug in die neue Wohnung“ heißt es am 3. Dezember 1889. Den Abend verbringt Schnitzler im Varieté Orpheum. In der Bösendorferstraße hat er auch seine Ordination.</text>
+            <text xml:lang="en">On 3 December 1889 Schnitzler moved into this apartment and spent the evening at the Orpheum, a variety theatre. He also had his medical practice here.</text>
+        </stop>
+        <stop place="pmb167782" day="1892-10-15">
+            <name>Grillparzerstraße 7</name>
+            <text xml:lang="de">Am 15. Oktober 1892 zieht Schnitzler in den dritten Stock dieses Hauses. Er bleibt 13 Monate.</text>
+            <text xml:lang="en">On 15 October 1892 Schnitzler moved to the third floor of this building. He stayed for 13 months.</text>
+        </stop>
+        <stop place="pmb168934" day="1893-11-15">
+            <text xml:lang="de">„Erster Tag Frankgasse“ und „Unordnung“ steht am 15. November 1893 im Tagebuch. Hier wohnt auch seine Mutter Louise. Schnitzler bleibt fast zehn Jahre.</text>
+            <text xml:lang="en">“First day Frankgasse” and “disorder” is what the diary says on 15 November 1893. His mother Louise lived here too. Schnitzler stayed for almost ten years.</text>
+        </stop>
+        <stop place="pmb168940" day="1903-09-02">
+            <text xml:lang="de">Die Gasse hieß damals Spöttelgasse. Am 2. September 1903, eine Woche nach der Hochzeit, zieht Olga Schnitzler ein, eine Woche später Arthur. Er lobt die Ruhe, die Balkone und die „Aussicht auf den Sternwartegarten“.</text>
+            <text xml:lang="en">The street was then called Spöttelgasse. On 2 September 1903, a week after the wedding, Olga Schnitzler moved in; Arthur followed a week later. He praised the quiet, the balconies and the view of the observatory garden.</text>
+        </stop>
+        <stop place="pmb168815" day="1910-07-17">
+            <text xml:lang="de">Das eigene Haus. Den ersten Tag, den 17. Juli 1910, verbringt Schnitzler mit Aufräumen und im Garten. Hier lebt er bis zu seinem Tod am 21. Oktober 1931.</text>
+            <text xml:lang="en">A house of his own. Schnitzler spent the first day, 17 July 1910, tidying up and in the garden. He lived here until his death on 21 October 1931.</text>
+        </stop>
+    </walk>
+
+    <walk id="cottage">
+        <title xml:lang="de">Nachbarschaft im Cottage</title>
+        <title xml:lang="en">Neighbours in the Cottage quarter</title>
+        <intro xml:lang="de">Im Währinger Cottage lebte Schnitzler ab 1903, und viele Freunde wohnten nur ein paar Gassen weiter. Ein kurzer Weg von Haus zu Haus, der im Türkenschanzpark endet. Die Häuser sind privat und nur von außen zu sehen.</intro>
+        <intro xml:lang="en">Schnitzler lived in the Cottage quarter in Währing from 1903, and many friends lived just a few streets away. A short walk from house to house, ending in Türkenschanzpark. The houses are private and can only be seen from outside.</intro>
+        <stop place="pmb235812" day="1927-04-13">
+            <text xml:lang="de">Hier wohnte Felix Salten mit seiner Frau Ottilie. Am 13. April 1927 feiern sie ihren 25. Hochzeitstag. Schnitzler, einer der Trauzeugen von 1902, hat Maiglöckchen in einem Gefäß der Wiener Werkstätte geschickt.</text>
+            <text xml:lang="en">Felix Salten lived here with his wife Ottilie. On 13 April 1927 they celebrated their 25th wedding anniversary. Schnitzler, one of the witnesses in 1902, had sent lilies of the valley in a Wiener Werkstätte vessel.</text>
+        </stop>
+        <stop place="pmb252012" day="1911-05-07">
+            <text xml:lang="de">Das Haus der Familie Bachrach, mit der die Schnitzlers eng verkehrten. Am 7. Mai 1911 besuchen sie Eugenie Bachrach und ihre Tochter Stefanie „in ihrem schönen Garten“.</text>
+            <text xml:lang="en">The house of the Bachrach family, close friends of the Schnitzlers. On 7 May 1911 they visited Eugenie Bachrach and her daughter Stefanie in their beautiful garden.</text>
+        </stop>
+        <stop place="pmb236372" day="1928-10-25">
+            <text xml:lang="de">Am 25. Oktober 1928 sieht sich Schnitzler mit Clara Katharina Pollaczek ihre neue Wohnung an. Er nennt sie einen glücklichen Fund, „trotz allzugroßer Nähe“.</text>
+            <text xml:lang="en">On 25 October 1928 Schnitzler went with Clara Katharina Pollaczek to see her new apartment. He called it a lucky find, despite being much too close to his own home.</text>
+        </stop>
+        <stop place="pmb235127" day="1911-10-17">
+            <text xml:lang="de">Haus und Atelier des Radierers Ferdinand Schmutzer. Am 17. Oktober 1911 sind Arthur und Olga Schnitzler zum ersten Mal hier. Später kommt Schnitzler oft nach dem Nachtmahl zum Billard.</text>
+            <text xml:lang="en">House and studio of the etcher Ferdinand Schmutzer. Arthur and Olga Schnitzler came here for the first time on 17 October 1911. Later Schnitzler often came over after supper to play billiards.</text>
+        </stop>
+        <stop place="pmb168815" day="1910-03-26">
+            <text xml:lang="de">Am 26. März 1910 zeigt die Schauspielerin Hedwig Bleibtreu den Schnitzlers ihr Haus. Es überrascht ihn „aufs angenehmste“. Im Juli ziehen sie ein.</text>
+            <text xml:lang="en">On 26 March 1910 the actress Hedwig Bleibtreu showed the Schnitzlers her house. He was most pleasantly surprised. They moved in that July.</text>
+        </stop>
+        <stop place="pmb168940" day="1910-07-16">
+            <text xml:lang="de">Hier, in der damaligen Spöttelgasse, wohnte die Familie vorher. Am 16. Juli 1910 beschreibt Schnitzler die Träume der letzten Nacht in der alten Wohnung: Er verirrt sich beinahe in den Gängen des Burgtheaters.</text>
+            <text xml:lang="en">The family had previously lived here, in what was then Spöttelgasse. On 16 July 1910 Schnitzler described his dreams of the last night in the old apartment: he almost got lost in the corridors of the Burgtheater.</text>
+        </stop>
+        <stop place="pmb61755" day="1924-12-21">
+            <name>Cottage-Sanatorium</name>
+            <text xml:lang="de">Hierher kam Schnitzler zu Behandlungen und Krankenbesuchen. Am 21. Dezember 1924 besucht er Jakob Wassermann und spricht mit ihm über den „Zauberberg“ und über Humor.</text>
+            <text xml:lang="en">Schnitzler came here for treatment and to visit patients. On 21 December 1924 he called on Jakob Wassermann and talked with him about “The Magic Mountain” and about humour.</text>
+        </stop>
+        <stop place="pmb235251" day="1906-10-31">
+            <text xml:lang="de">Am 31. Oktober 1906 führt Richard Beer-Hofmann die Schnitzlers durch sein neues Haus. Das Urteil im Tagebuch: „Entzückend.“</text>
+            <text xml:lang="en">On 31 October 1906 Richard Beer-Hofmann showed the Schnitzlers around his new house. The verdict in the diary: delightful.</text>
+        </stop>
+        <stop place="pmb113" day="1916-05-01">
+            <text xml:lang="de">Zum Abschluss der Park, in dem Schnitzler über Jahrzehnte spazieren ging. Am 1. Mai 1916 duftet es hier „nach frisch gemähtem Heu“.</text>
+            <text xml:lang="en">The walk ends in the park where Schnitzler strolled for decades. On 1 May 1916 it smelled of freshly mown hay.</text>
+        </stop>
+    </walk>
+</walks>

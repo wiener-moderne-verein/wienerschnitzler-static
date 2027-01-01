@@ -1077,3 +1077,105 @@ ul {
     background-color: var(--projektfarbe);
     color: white;
 }
+
+/* === Spaziergänge === */
+.walk-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+.walk-list li {
+    padding: 1rem 1.25rem;
+    border: 1px solid #ccc;
+    border-left: 4px solid var(--projektfarbe);
+    border-radius: 4px;
+}
+.walk-facts,
+.walk-leg,
+.walk-notes,
+.walk-route {
+    color: #595959;
+    font-size: 0.875rem;
+}
+.walk-facts {
+    margin-bottom: 0.5rem;
+}
+.walk-route {
+    margin-bottom: 0;
+}
+.walk-intro {
+    max-width: 50rem;
+}
+.walk-stops {
+    width: 400px;
+    height: 80vh;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+.walk-stop {
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid transparent;
+}
+.walk-stop.active {
+    border-left-color: var(--projektfarbe);
+    background: #f8f4e8;
+}
+.walk-leg {
+    margin: 0 0 0.75rem 9px;
+    padding-left: 1.5rem;
+    border-left: 3px dashed var(--projektfarbe);
+}
+.walk-number,
+.walk-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--projektfarbe);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+.walk-number {
+    width: 24px;
+    height: 24px;
+    margin-right: 0.25rem;
+}
+.walk-marker {
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.walk-marker.active {
+    background: #910000;
+}
+.walk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+.walk-links button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--projektfarbe);
+    text-decoration: underline;
+}
+.walk-notes {
+    margin-top: 1rem;
+}
+@media (max-width: 768px) {
+    .walk-stops {
+        width: 100%;
+        height: auto;
+        margin-top: 1rem;
+        overflow: visible;
+    }
+}

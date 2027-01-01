@@ -66,6 +66,7 @@ def generate_sitemap():
         'tag': '0.7',
         'zeitleiste': '0.7',
         'schnitzler-und-ich': '0.7',
+        'spaziergaenge': '0.8',
         'listplace-missing': '0.6',
         'projekt': '0.6',
         'faqs': '0.5',

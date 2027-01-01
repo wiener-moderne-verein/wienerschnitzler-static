@@ -131,6 +131,18 @@
         <classpath location="${basedir}/saxon/saxon9he.jar"/>
         <param name="language" expression="en"/>
     </xslt> 
+    <!-- spaziergaenge.html und je Spaziergang eine Seite - German version -->
+    <xslt in="./xslt/spaziergaenge.xml" out="${target}/spaziergaenge.html" style="./xslt/spaziergaenge.xsl">
+        <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+        <classpath location="${basedir}/saxon/saxon9he.jar"/>
+        <param name="language" expression="de"/>
+    </xslt>
+    <!-- spaziergaenge-en.html und je Spaziergang eine Seite - English version -->
+    <xslt in="./xslt/spaziergaenge.xml" out="${target}/spaziergaenge-en.html" style="./xslt/spaziergaenge.xsl">
+        <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+        <classpath location="${basedir}/saxon/saxon9he.jar"/>
+        <param name="language" expression="en"/>
+    </xslt>
     <!-- statistik.html - German version -->
     <xslt in="${index}" out="${target}/statistik.html" style="./xslt/statistik.xsl">
         <factory name="net.sf.saxon.TransformerFactoryImpl"/>
