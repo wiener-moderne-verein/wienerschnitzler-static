@@ -909,6 +909,66 @@ ul {
     font-size: 1.25rem;
 }
 
+/* === Statistiken === */
+.stat-card {
+    margin-bottom: 2rem;
+}
+.stat-card .card-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+}
+.stat-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+}
+.stat-facts > div {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.stat-facts dt {
+    order: 1;
+    font-weight: normal;
+}
+.stat-facts dd {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.stat-facts .stat-fact-detail {
+    order: 2;
+    font-size: 0.875rem;
+    font-weight: normal;
+}
+.stat-multiples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+}
+.stat-table {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+.stat-table table {
+    max-width: 32rem;
+}
+.stat-trips {
+    max-height: 600px;
+    overflow: auto;
+}
+#trips td:nth-child(2) {
+    font-variant-numeric: tabular-nums;
+}
+
 /* === Details/Summary Styling === */
 /* FAQ Container */
 .faq-container {
@@ -1076,64 +1136,4 @@ ul {
 .index-entry-button:hover {
     background-color: var(--projektfarbe);
     color: white;
-}
-
-/* === Statistiken === */
-.stat-card {
-    margin-bottom: 2rem;
-}
-.stat-card .card-header h2 {
-    margin: 0;
-    font-size: 1.25rem;
-}
-.chart-wrapper {
-    position: relative;
-    width: 100%;
-}
-.stat-facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 1rem;
-    margin: 1.5rem 0 2rem;
-}
-.stat-facts > div {
-    display: flex;
-    flex-direction: column;
-    padding: 0.75rem 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-.stat-facts dt {
-    order: 1;
-    font-weight: normal;
-}
-.stat-facts dd {
-    margin: 0;
-    font-size: 1.75rem;
-    font-weight: 600;
-    line-height: 1.2;
-}
-.stat-facts .stat-fact-detail {
-    order: 2;
-    font-size: 0.875rem;
-    font-weight: normal;
-}
-.stat-multiples {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 1.5rem;
-}
-.stat-table {
-    margin-top: 0.5rem;
-    font-size: 0.875rem;
-}
-.stat-table table {
-    max-width: 32rem;
-}
-.stat-trips {
-    max-height: 600px;
-    overflow: auto;
-}
-#trips td:nth-child(2) {
-    font-variant-numeric: tabular-nums;
 }
