@@ -358,20 +358,34 @@
 
     <!-- statistik.xsl - Statistics -->
     <text key="statistik.title">Statistiken | Wiener Schnitzler</text>
-    <text key="statistik.meta_description">Statistiken zu Arthur Schnitzlers dokumentierten Aufenthalten: Aufenthaltstage pro Jahr, meistbesuchte Orte und Ortstypen</text>
+    <text key="statistik.meta_description">Statistiken zu Arthur Schnitzlers dokumentierten Aufenthalten: Kaffeehaus, Theater und Kino im Wandel, Reisen, Jahreslauf und meistbesuchte Orte</text>
     <text key="statistik.heading">Statistiken</text>
     <text key="statistik.intro">Statistische Auswertungen der dokumentierten Aufenthaltsorte Arthur Schnitzlers (1862–1931).</text>
     <text key="statistik.loading">Daten werden geladen …</text>
     <text key="statistik.years.heading">Aufenthaltstage pro Jahr</text>
     <text key="statistik.years.description">Anzahl der Tage pro Jahr mit mindestens einem dokumentierten Aufenthaltsort, unterteilt in Tage mit und ohne Wien-Aufenthalt. Ein Klick auf ein Jahr öffnet die zugehörige Jahreskarte.</text>
+    <text key="statistik.caveat">Die Zahlen zeigen, was Tagebuch, Briefe und andere Dokumente überliefern, nicht alles, was Schnitzler tat. Seltene Einträge können auch bedeuten, dass er etwas nicht notierte.</text>
+    <text key="statistik.habits.heading">Gewohnheiten im Wandel</text>
+    <text key="statistik.habits.description">An wie viel Prozent der Tage in Wien ist ein Besuch belegt? Je Balken fünf Jahre ab 1880, der letzte umfasst nur 1930 und 1931. Alle Diagramme haben dieselbe Skala.</text>
+    <text key="statistik.season.heading">Jahreslauf</text>
+    <text key="statistik.season.description">Wann war Schnitzler nicht in Wien? Anteil der belegten Tage ohne Wien-Aufenthalt je Monat, 1880–1931.</text>
+    <text key="statistik.trips.heading">Abwesenheiten von Wien</text>
+    <text key="statistik.trips.description">Mindestens drei aufeinanderfolgende Tage ohne Wien-Aufenthalt. An- und Abreisetage, an denen er auch in Wien war, sind nicht mitgezählt. Genannt sind die Gemeinden mit den meisten Tagen, in Klammern deren Zahl; ein Klick auf den Zeitraum öffnet die Karte des ersten Monats.</text>
+    <text key="statistik.habits.coffee">Kaffeehaus</text>
+    <text key="statistik.habits.restaurant">Restaurants und Gasthäuser</text>
+    <text key="statistik.habits.theatre">Theater und Oper</text>
+    <text key="statistik.habits.concert">Konzert</text>
+    <text key="statistik.habits.panorama">Kaiserpanorama</text>
+    <text key="statistik.habits.cinema">Kino</text>
+    <text key="statistik.trips.mode_longest">Die 15 längsten</text>
+    <text key="statistik.trips.mode_all">Alle nach Datum</text>
+    <text key="statistik.trips.period">Zeitraum</text>
+    <text key="statistik.trips.days">Tage</text>
+    <text key="statistik.trips.places">Wichtigste Orte</text>
     <text key="statistik.places.heading">Meistbesuchte Orte</text>
     <text key="statistik.places.description">Die zwanzig Orte mit den meisten dokumentierten Aufenthaltstagen. Ein Klick auf einen Balken öffnet die jeweilige Ortsseite.</text>
     <text key="statistik.places.mode_detail">Gebäude und Lokale</text>
     <text key="statistik.places.mode_settlement">Ziele außerhalb Wiens</text>
-    <text key="statistik.types.heading">Ortstypen</text>
-    <text key="statistik.types.description">Verteilung der Aufenthalte nach Ortstypen – wahlweise nach der Zahl der Aufenthaltstage oder nach der Zahl der unterschiedlichen Orte.</text>
-    <text key="statistik.types.by_days">Nach Aufenthaltstagen</text>
-    <text key="statistik.types.by_places">Nach Anzahl der Orte</text>
 
     <!-- zeitleiste.xsl - Timeline -->
     <text key="zeitleiste.title">Zeitleiste | Wiener Schnitzler</text>

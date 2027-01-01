@@ -358,20 +358,34 @@
 
     <!-- statistik.xsl - Statistics -->
     <text key="statistik.title">Statistics | Wiener Schnitzler</text>
-    <text key="statistik.meta_description">Statistics on Arthur Schnitzler's documented whereabouts: days per year, most visited places and place types</text>
+    <text key="statistik.meta_description">Statistics on Arthur Schnitzler's documented stays: coffee houses, theatre and cinema over time, travels, the course of the year and most visited places</text>
     <text key="statistik.heading">Statistics</text>
     <text key="statistik.intro">Statistical analyses of Arthur Schnitzler's documented whereabouts (1862–1931).</text>
     <text key="statistik.loading">Loading data …</text>
     <text key="statistik.years.heading">Documented Days per Year</text>
     <text key="statistik.years.description">Number of days per year with at least one documented place of stay, divided into days with and without a stay in Vienna. Clicking on a year opens the corresponding annual map.</text>
+    <text key="statistik.caveat">The figures show what the diary, letters and other documents record, not everything Schnitzler did. Few entries may also mean that he did not write something down.</text>
+    <text key="statistik.habits.heading">Changing habits</text>
+    <text key="statistik.habits.description">On what percentage of his days in Vienna is a visit documented? Each bar covers five years from 1880; the last covers only 1930 and 1931. All charts use the same scale.</text>
+    <text key="statistik.season.heading">Through the year</text>
+    <text key="statistik.season.description">When was Schnitzler away from Vienna? Share of documented days without a stay in Vienna by month, 1880–1931.</text>
+    <text key="statistik.trips.heading">Absences from Vienna</text>
+    <text key="statistik.trips.description">At least three consecutive days without a stay in Vienna. Days of departure and return on which he was also in Vienna are not counted. The municipalities with the most days are listed, with the number of days in brackets; click on a period to open the map for its first month.</text>
+    <text key="statistik.habits.coffee">Coffee houses</text>
+    <text key="statistik.habits.restaurant">Restaurants and inns</text>
+    <text key="statistik.habits.theatre">Theatre and opera</text>
+    <text key="statistik.habits.concert">Concerts</text>
+    <text key="statistik.habits.panorama">Kaiserpanorama (stereoscopic shows)</text>
+    <text key="statistik.habits.cinema">Cinema</text>
+    <text key="statistik.trips.mode_longest">The 15 longest</text>
+    <text key="statistik.trips.mode_all">All by date</text>
+    <text key="statistik.trips.period">Period</text>
+    <text key="statistik.trips.days">Days</text>
+    <text key="statistik.trips.places">Main places</text>
     <text key="statistik.places.heading">Most Visited Places</text>
     <text key="statistik.places.description">The twenty places with the most documented days of stay. Clicking on a bar opens the respective place page.</text>
     <text key="statistik.places.mode_detail">Buildings and Venues</text>
     <text key="statistik.places.mode_settlement">Destinations outside Vienna</text>
-    <text key="statistik.types.heading">Place Types</text>
-    <text key="statistik.types.description">Distribution of stays by place type – either by the number of documented days or by the number of distinct places.</text>
-    <text key="statistik.types.by_days">By Days of Stay</text>
-    <text key="statistik.types.by_places">By Number of Places</text>
 
     <!-- zeitleiste.xsl - Timeline -->
     <text key="zeitleiste.title">Timeline | Wiener Schnitzler</text>
