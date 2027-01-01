@@ -1,165 +1,73 @@
 import { displayFilteredGeoJsonImportance } from './script_gesamt.js';
-import { visibilityPalette, thresholds, clearGeoJsonLayers, map } from './fuer-alle-karten.js';
+import { stayClasses, stayClassLabel, map } from './fuer-alle-karten.js';
+import { createLegendSwatch } from './legend_static.js';
 import { t } from './translations.js';
 
-// Hilfsfunktion zum Abrufen der ausgewählten Schwellenwerte aus der URL
-function getSelectedThresholdsFromURL() {
-  const params = new URLSearchParams(window.location.search);
-  if (!params.has("thresholds")) {
-    return null; // Kein Filter gesetzt → alle Schwellenwerte ausgewählt
-  }
-  const thresholdsParam = params.get("thresholds");
-  if (thresholdsParam === "0") {
-    return new Set(); // Explizit keine Schwellenwerte ausgewählt
-  }
-  return new Set(thresholdsParam.split("_").map(Number));
+const allMins = stayClasses.map(c => c.min);
+
+/**
+ * Ausgewählte Stufen aus der URL (Parameter "thresholds", Untergrenzen der Stufen).
+ * @returns {Set<number>} ohne oder mit unbekanntem Filter alle Stufen
+ */
+export function getSelectedStayClasses() {
+  const param = new URLSearchParams(window.location.search).get('thresholds');
+  if (param === '0') return new Set();
+  const selected = (param || '').split('_').map(Number).filter(min => allMins.includes(min));
+  return new Set(selected.length ? selected : allMins);
 }
 
-// Hilfsfunktion zum Aktualisieren der URL mit ausgewählten Schwellenwerten
-function updateURLWithThresholds(selectedThresholds) {
-  const params = new URLSearchParams(window.location.search);
-
-  if (selectedThresholds === null || selectedThresholds.size === thresholds.length) {
-    // Alle Schwellenwerte ausgewählt → Parameter entfernen
-    params.delete("thresholds");
-  } else if (selectedThresholds.size === 0) {
-    // Explizit keine Schwellenwerte ausgewählt → "thresholds=0"
-    params.set("thresholds", "0");
+function selectStayClasses(selected) {
+  const url = new URL(window.location);
+  if (selected.size === allMins.length) {
+    url.searchParams.delete('thresholds');
   } else {
-    params.set("thresholds", Array.from(selectedThresholds).join("_"));
+    url.searchParams.set('thresholds', selected.size ? [...selected].sort((a, b) => a - b).join('_') : '0');
   }
-
-  window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
-}
-
-// Funktion zum Umschalten eines Schwellenwerts
-function toggleThreshold(threshold) {
-  let selectedThresholds = getSelectedThresholdsFromURL();
-
-  // Ist kein Filter gesetzt, gehen wir davon aus, dass alle Schwellenwerte ausgewählt sind
-  if (selectedThresholds === null) {
-    selectedThresholds = new Set(thresholds);
-  }
-
-  if (selectedThresholds.has(threshold)) {
-    selectedThresholds.delete(threshold);  // Schwellenwert abwählen
-  } else {
-    selectedThresholds.add(threshold);     // Schwellenwert auswählen
-  }
-
-  updateURLWithThresholds(selectedThresholds);
+  window.history.replaceState({}, '', url);
   displayFilteredGeoJsonImportance(map);
+  updateLegend();
 }
 
-// Funktion zum Erstellen der interaktiven Legende
-export function createLegend(maxImportance) {
+function updateLegend() {
+  const selected = getSelectedStayClasses();
+  document.querySelectorAll('#legend button[data-min]').forEach(button => {
+    button.setAttribute('aria-pressed', String(selected.has(Number(button.dataset.min))));
+  });
+  document.querySelector('#legend [data-all]')?.setAttribute('aria-pressed', String(selected.size === allMins.length));
+  document.querySelector('#legend [data-none]')?.setAttribute('aria-pressed', String(selected.size === 0));
+}
+
+// Interaktive Legende: jede Stufe lässt sich ein- und ausblenden.
+// Wird nur einmal aufgebaut, danach wird nur noch der Zustand aktualisiert.
+export function createLegend() {
   const legend = document.getElementById('legend');
-  if (!legend) return;
+  if (!legend || legend.querySelector('button')) return;
 
-  legend.innerHTML = '';
+  const makeButton = (content, onClick) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'legend-item';
+    button.append(...content);
+    button.addEventListener('click', onClick);
+    return button;
+  };
 
-  // Hole die in der URL ausgewählten Schwellenwerte
-  let selectedThresholds = getSelectedThresholdsFromURL();
-  if (selectedThresholds === null) {
-    // Kein Filter gesetzt → alle Schwellenwerte sind ausgewählt
-    selectedThresholds = new Set(thresholds);
-  }
+  const all = makeButton([t('filter.all') || 'Alle'], () => selectStayClasses(new Set(allMins)));
+  all.dataset.all = '';
+  const none = makeButton([t('filter.none') || 'Keine'], () => selectStayClasses(new Set()));
+  none.dataset.none = '';
 
-  // "Alle"-Toggle-Button
-  const allButton = document.createElement('button');
-  allButton.innerText = t('filter.all') || 'Alle';
-  allButton.classList.add('btn', 'btn-sm', 'm-1');
-  const allSelected = selectedThresholds.size === thresholds.length;
-  allButton.style.backgroundColor = allSelected ? '#6F5106' : '#ddd';
-  allButton.style.color = allSelected ? 'white' : 'black';
-  allButton.style.border = '1px solid #ccc';
-  allButton.style.borderRadius = '3px';
-  allButton.style.cursor = 'pointer';
-  allButton.style.transition = 'background-color 0.2s, color 0.2s';
-
-  allButton.addEventListener('click', function(e) {
-    e.stopPropagation();
-    updateURLWithThresholds(new Set(thresholds));
-    displayFilteredGeoJsonImportance(map);
+  const items = stayClasses.map(stayClass => {
+    const button = makeButton([createLegendSwatch(stayClass), stayClassLabel(stayClass)], () => {
+      const selected = getSelectedStayClasses();
+      if (!selected.delete(stayClass.min)) selected.add(stayClass.min);
+      selectStayClasses(selected);
+    });
+    button.dataset.min = stayClass.min;
+    return button;
   });
 
-  legend.appendChild(allButton);
-
-  // "Keine"-Toggle-Button
-  const noneButton = document.createElement('button');
-  noneButton.innerText = t('filter.none') || 'Keine';
-  noneButton.classList.add('btn', 'btn-sm', 'm-1');
-  const noneSelected = selectedThresholds.size === 0;
-  noneButton.style.backgroundColor = noneSelected ? '#6F5106' : '#ddd';
-  noneButton.style.color = noneSelected ? 'white' : 'black';
-  noneButton.style.border = '1px solid #ccc';
-  noneButton.style.borderRadius = '3px';
-  noneButton.style.cursor = 'pointer';
-  noneButton.style.transition = 'background-color 0.2s, color 0.2s';
-
-  noneButton.addEventListener('click', function(e) {
-    e.stopPropagation();
-    updateURLWithThresholds(new Set());
-    displayFilteredGeoJsonImportance(map);
-  });
-
-  legend.appendChild(noneButton);
-
-  // Erstelle alle Schwellenwert-Items (unabhängig von maxImportance)
-  for (let i = 0; i < thresholds.length; i++) {
-    const threshold = thresholds[i];
-    const color = visibilityPalette[i];
-
-    const legendItem = document.createElement('span');
-    legendItem.style.display = 'inline-flex';
-    legendItem.style.alignItems = 'center';
-    legendItem.style.marginRight = '10px';
-    legendItem.style.marginBottom = '5px';
-    legendItem.style.cursor = 'pointer';
-    legendItem.style.padding = '3px';
-    legendItem.style.borderRadius = '3px';
-    legendItem.style.transition = 'background-color 0.2s';
-
-    // Setze Hintergrundfarbe basierend auf Auswahlstatus
-    if (!selectedThresholds.has(threshold)) {
-      legendItem.style.opacity = '0.4';
-      legendItem.style.backgroundColor = '#f0f0f0';
-    }
-
-    const colorBox = document.createElement('span');
-    colorBox.style.width = '20px';
-    colorBox.style.height = '20px';
-    colorBox.style.backgroundColor = color;
-    colorBox.style.marginRight = '5px';
-    colorBox.style.border = '1px solid #ccc';
-
-    const label = document.createElement('span');
-    label.innerText = threshold;
-    label.style.userSelect = 'none';
-
-    legendItem.appendChild(colorBox);
-    legendItem.appendChild(label);
-
-    // Klick-Event für Interaktivität
-    legendItem.addEventListener('click', function(e) {
-      e.stopPropagation();
-      toggleThreshold(threshold);
-    });
-
-    // Hover-Effekt
-    legendItem.addEventListener('mouseenter', function() {
-      if (selectedThresholds.has(threshold)) {
-        legendItem.style.backgroundColor = '#e8e8e8';
-      }
-    });
-
-    legendItem.addEventListener('mouseleave', function() {
-      if (selectedThresholds.has(threshold)) {
-        legendItem.style.backgroundColor = 'transparent';
-      }
-    });
-
-    legend.appendChild(legendItem);
-  }
+  legend.classList.add('legend-interactive');
+  legend.replaceChildren(all, none, ...items);
+  updateLegend();
 }
-

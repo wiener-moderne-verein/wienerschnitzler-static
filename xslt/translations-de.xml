@@ -164,7 +164,7 @@
     <text key="gesamt.meta_description">Interaktive Karte mit allen Aufenthaltstagen Arthur Schnitzlers nach Häufigkeit. Visualisierung der {AUFENTHALTE_COUNT} georeferenzierten Aufenthalte an {ORTE_COUNT} Orten.</text>
     <text key="gesamt.heading">Anzahl der Aufenthalte Schnitzlers</text>
     <text key="gesamt.legend_title">Aufenthaltstage</text>
-    <text key="gesamt.legend_info">Die Farbe des Punkts zeigt die Zahl der insgesamt nachgewiesenen Aufenthaltstage an diesem Ort.</text>
+    <text key="gesamt.legend_info">Je dunkler und größer der Punkt, desto mehr Aufenthaltstage sind an diesem Ort insgesamt nachgewiesen. Ein Klick auf eine Stufe blendet sie aus oder ein.</text>
     <text key="gesamt.filter_time">Zeitraum (Jahre)</text>
     <text key="gesamt.location_select_title">Ortsauswahl</text>
     <text key="gesamt.location_select_label">Ort auswählen:</text>
@@ -198,6 +198,14 @@
     <!-- JavaScript translations -->
     <text key="js.filter.all">Alle</text>
     <text key="js.filter.none">Keine</text>
+    <text key="js.filter.all_years">Alle Jahre</text>
+    <text key="js.filter.year_from">Von Jahr</text>
+    <text key="js.filter.year_to">Bis Jahr</text>
+    <text key="js.legend.from">ab</text>
+    <text key="js.region.label">Kartenausschnitt</text>
+    <text key="js.region.vienna">Wien</text>
+    <text key="js.region.austria">Österreich</text>
+    <text key="js.region.europe">Europa</text>
     <text key="js.location.all">(alle)</text>
     <text key="js.popup.one_day">Ein Aufenthaltstag</text>
     <text key="js.popup.days">Aufenthaltstage</text>

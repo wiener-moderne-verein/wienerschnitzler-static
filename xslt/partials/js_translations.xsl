@@ -14,10 +14,23 @@
             {
                 "filter": {
                     "all": "<xsl:value-of select="local:translate('js.filter.all')"/>",
-                    "none": "<xsl:value-of select="local:translate('js.filter.none')"/>"
+                    "none": "<xsl:value-of select="local:translate('js.filter.none')"/>",
+                    "all_years": "<xsl:value-of select="local:translate('js.filter.all_years')"/>",
+                    "year_from": "<xsl:value-of select="local:translate('js.filter.year_from')"/>",
+                    "year_to": "<xsl:value-of select="local:translate('js.filter.year_to')"/>"
+                },
+                "legend": {
+                    "from": "<xsl:value-of select="local:translate('js.legend.from')"/>"
+                },
+                "region": {
+                    "label": "<xsl:value-of select="local:translate('js.region.label')"/>",
+                    "vienna": "<xsl:value-of select="local:translate('js.region.vienna')"/>",
+                    "austria": "<xsl:value-of select="local:translate('js.region.austria')"/>",
+                    "europe": "<xsl:value-of select="local:translate('js.region.europe')"/>"
                 },
                 "location": {
-                    "all": "<xsl:value-of select="local:translate('js.location.all')"/>"
+                    "all": "<xsl:value-of select="local:translate('js.location.all')"/>",
+                    "choose": "<xsl:value-of select="local:translate('gesamt.location_select_placeholder')"/>"
                 },
                 "popup": {
                     "one_day": "<xsl:value-of select="local:translate('js.popup.one_day')"/>",

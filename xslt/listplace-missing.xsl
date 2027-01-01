@@ -87,7 +87,7 @@
                 <main class="container" id="main-content">
                     <div class="col">
                         <h1>
-                            <xsl:value-of select="$doc_title"/>
+                            <xsl:value-of select="tokenize($doc_title, ' \| ')[1]"/>
                         </h1>
                         <p><xsl:value-of select="local:translate('listplace_missing.intro')"/></p>
                         <div id="map"/>
