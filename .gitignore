@@ -1,6 +1,7 @@
 # project specific
 *.html
 html/*.xml
+html/search-index*.json
 /saxon
 data/imprint.xml
 

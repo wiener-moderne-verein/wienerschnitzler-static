@@ -52,6 +52,10 @@
     <text key="nav.schnitzler.locations">Locations</text>
     <text key="nav.schnitzler.pmb">PMB – Persons of Modernism</text>
 
+    <!-- Suche -->
+    <text key="search.placeholder">Place, person or date</text>
+    <text key="search.label">Search for a place, resident or date</text>
+
     <!-- Navigation: Language -->
     <text key="nav.language">Language</text>
     <text key="nav.language.german">Deutsch</text>
@@ -69,6 +73,10 @@
     <text key="index.intro_diary_link">diary</text>
     <text key="index.intro_letters_link">correspondence</text>
     <text key="index.intro_text_continued">and other documents, we currently record {AUFENTHALTE_COUNT} stays at {ORTE_COUNT} locations. Currently, there is no other person of his time with as much freely available and georeferenced data. This shows where Schnitzler moved, which houses, streets, districts, cities, and countries he knew, and which were important to him. At the same time, you can see where he never stayed.</text>
+    <text key="index.search_title">Search for a place, person or date</text>
+    <text key="index.day_title">Where was Schnitzler on …?</text>
+    <text key="index.day_button">Show</text>
+    <text key="index.today_text">Schnitzler stayed here:</text>
 
     <!-- Index Page: Cards -->
     <text key="index.card_days_aria">To the map of days of stay</text>
@@ -376,6 +384,13 @@
     <text key="place.map">Map</text>
     <text key="place.affiliations">Affiliations</text>
     <text key="place.stays">Stays</text>
+    <text key="place.nearby">Nearby</text>
+    <text key="place.nearby_same">at the same location</text>
+    <text key="place.profile_days">Days of stay</text>
+    <text key="place.profile_years">Years with stays</text>
+    <text key="place.profile_first">First record</text>
+    <text key="place.profile_last">Last record</text>
+    <text key="place.profile_only">Only record</text>
     <text key="place.close_map">Close map</text>
     <text key="place.openstreetmap_aria">OpenStreetMap - opens in new window</text>
     <text key="place.openstreetmap">OpenStreetMap</text>

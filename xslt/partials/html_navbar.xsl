@@ -22,6 +22,20 @@
         </xsl:choose>
     </xsl:function>
 
+    <!-- Suchfeld für Orte, Bewohner:innen und Datum; Funktion in js/suche.js -->
+    <xsl:template name="place_search">
+        <form role="search" class="place-search" data-place-search="" autocomplete="off">
+            <input type="search" class="form-control">
+                <xsl:attribute name="placeholder">
+                    <xsl:value-of select="local:translate('search.placeholder')"/>
+                </xsl:attribute>
+                <xsl:attribute name="aria-label">
+                    <xsl:value-of select="local:translate('search.label')"/>
+                </xsl:attribute>
+            </input>
+        </form>
+    </xsl:template>
+
     <xsl:template name="nav_bar">
         <a href="#main-content" class="skip-link" accesskey="1"><xsl:value-of select="local:translate('nav.skip_to_content')"/></a>
         <header role="banner">
@@ -243,8 +257,13 @@
                                     </ul>
                                 </li>
 
+                                <!-- Suche -->
+                                <li class="nav-item ms-lg-auto">
+                                    <xsl:call-template name="place_search"/>
+                                </li>
+
                                 <!-- Language Switcher with Flags (right-aligned) -->
-                                <li class="nav-item ms-auto">
+                                <li class="nav-item">
                                     <xsl:choose>
                                         <xsl:when test="$language = 'de'">
                                             <!-- Show UK flag when on German page -->
@@ -277,6 +296,8 @@
                 </nav>
             </div>
         </header>
+
+        <script src="js/suche.js" defer="defer"/>
 
         <!-- Language Switcher Script -->
         <script>

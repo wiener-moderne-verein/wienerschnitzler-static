@@ -161,6 +161,18 @@
         <param name="language" expression="en"/>
         <param name="output_filename" expression="index-en.html"/>
     </xslt>
+    <!-- Index für die Suche (de) -->
+    <xslt in="${index}" out="${target}/search-index.json" style="./xslt/search-index.xsl" force="true">
+        <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+        <classpath location="${basedir}/saxon/saxon9he.jar"/>
+        <param name="language" expression="de"/>
+    </xslt>
+    <!-- Index für die Suche (en) -->
+    <xslt in="${index}" out="${target}/search-index-en.json" style="./xslt/search-index.xsl" force="true">
+        <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+        <classpath location="${basedir}/saxon/saxon9he.jar"/>
+        <param name="language" expression="en"/>
+    </xslt>
     <!-- listplace.html - German version -->
     <xslt in="./data/indices/listplace.xml" out="${target}/listplace.html"
         style="./xslt/listplace.xsl">
