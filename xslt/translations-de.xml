@@ -52,6 +52,10 @@
     <text key="nav.schnitzler.locations">Aufenthaltsorte</text>
     <text key="nav.schnitzler.pmb">PMB – Personen der Moderne</text>
 
+    <!-- Suche -->
+    <text key="search.placeholder">Ort, Person oder Datum</text>
+    <text key="search.label">Nach Ort, Bewohner:in oder Datum suchen</text>
+
     <!-- Navigation: Language -->
     <text key="nav.language">Sprache</text>
     <text key="nav.language.german">Deutsch</text>
@@ -69,6 +73,10 @@
     <text key="index.intro_diary_link">Tagebuchs</text>
     <text key="index.intro_letters_link">Korrespondenz</text>
     <text key="index.intro_text_continued">und weiterer Dokumente verzeichnen wir derzeit {AUFENTHALTE_COUNT} Aufenthalte an {ORTE_COUNT} Orten. Gegenwärtig gibt es für keine andere Person seiner Zeit so viele frei verfügbare und georeferenzierte Daten. Diese zeigen, wo Schnitzler sich bewegte, welche Häuser, Straßen, Stadtteile, Städte und Länder er kannte und welche ihm wichtig waren. Zugleich sieht man, wo er sich nie aufhielt.</text>
+    <text key="index.search_title">Einen Ort, eine Person oder ein Datum suchen</text>
+    <text key="index.day_title">Wo war Schnitzler am …?</text>
+    <text key="index.day_button">Anzeigen</text>
+    <text key="index.today_text">Schnitzler hielt sich hier auf:</text>
 
     <!-- Index Page: Cards -->
     <text key="index.card_days_aria">Zur Karte der Aufenthaltstage</text>

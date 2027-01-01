@@ -151,6 +151,23 @@
                         <xsl:text> </xsl:text>
                         <xsl:value-of select="local:translate-with-counts('index.intro_text_continued')"/>
                      </p>
+                     <div class="index-entry">
+                        <h3 class="h5"><xsl:value-of select="local:translate('index.search_title')"/></h3>
+                        <xsl:call-template name="place_search"/>
+                     </div>
+                     <form id="day-form" class="index-entry">
+                        <label for="day-input" class="h5"><xsl:value-of select="local:translate('index.day_title')"/></label>
+                        <div class="d-flex gap-2">
+                           <input type="date" id="day-input" name="day" class="form-control w-auto"
+                              min="1862-05-15" max="1931-10-21" value="1895-01-23" required="required"/>
+                           <button type="submit" class="btn index-entry-button"><xsl:value-of select="local:translate('index.day_button')"/></button>
+                        </div>
+                     </form>
+                     <div id="on-this-day" class="index-entry" hidden="hidden">
+                        <h3 class="h5" data-title=""/>
+                        <p class="mb-1"><xsl:value-of select="local:translate('index.today_text')"/><xsl:text> </xsl:text><span data-places=""/></p>
+                        <a data-day-link="" href="tag.html"/>
+                     </div>
                   </div>
                </div>
             </div>
@@ -311,6 +328,7 @@
             <!-- Footer -->
             <xsl:call-template name="html_footer"/>
             <script src="./js/index_randomBackground.js"/>
+            <script src="./js/index_einstiege.js"/>
          </body>
       </html>
    </xsl:template>
