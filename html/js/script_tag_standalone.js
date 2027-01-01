@@ -135,6 +135,7 @@ function clearTagMap() {
   if (lineLayer && map.hasLayer(lineLayer)) {
     map.removeLayer(lineLayer);
   }
+  lineLayer = null;
 
   // ALLE Layer entfernen (außer TileLayer) - für Tag-Ansicht
   const layersToRemove = [];
@@ -258,26 +259,22 @@ function createPopupContent(feature) {
 </div>`;
 }
 
-// Eigenständige Linien-Toggle Funktion
-function setupLineToggleControl(lineLayer, initialVisible) {
+// Schalter für die Verbindungslinie. Wird nur einmal eingerichtet und wirkt immer auf
+// den lineLayer des aktuellen Tages; ein Listener pro Tag würde auch frühere Linien einblenden.
+function setupLineToggleControl() {
   const lineToggle = document.getElementById('lineToggle');
   if (!lineToggle) return;
 
-  lineToggle.checked = initialVisible;
-
   lineToggle.addEventListener('change', function() {
-    if (this.checked) {
-      if (lineLayer && !map.hasLayer(lineLayer)) {
+    if (lineLayer) {
+      if (this.checked) {
         lineLayer.addTo(map);
         lineLayer.bringToBack();
-      }
-      updateUrlParameter('l', 'on');
-    } else {
-      if (lineLayer && map.hasLayer(lineLayer)) {
+      } else {
         map.removeLayer(lineLayer);
       }
-      updateUrlParameter('l', 'off');
     }
+    updateUrlParameter('l', this.checked ? 'on' : 'off');
   });
 }
 
@@ -467,10 +464,6 @@ function loadGeoJsonByDate(date) {
         lineLayer.bringToBack();
       }
 
-      if (lineFeatures.length > 0) {
-        setupLineToggleControl(lineLayer, lineVisible);
-      }
-
       // Punkte-Layer erzeugen und zum Map hinzufügen
       const pointsLayer = L.geoJSON(pointFeatures, {
         pointToLayer: createCircleMarkerForDay,
@@ -623,6 +616,7 @@ document.getElementById('next-day').addEventListener('click', function () {
 
 // Map initialisieren
 initializeMapLarge();
+setupLineToggleControl();
 
 // Initial laden
 const initialDate = getDateFromUrl() || '1895-01-23';
