@@ -627,8 +627,6 @@ document.getElementById('next-day').addEventListener('click', function () {
 initializeMapLarge();
 setupLineToggleControl();
 historicMaps.then(module => module.addHistoricMaps(map));
-import('./abspielen.js').then(module =>
-  module.setupPlayback('next-day', 2500, () => document.getElementById('date-input').value >= '1931-10-21'));
 
 // Initial laden
 const initialDate = getDateFromUrl() || '1895-01-23';

@@ -2,7 +2,6 @@ import { map, createCircleMarkerDynamic, bindPopupEvents, clearGeoJsonLayers, ge
 import { setupLineToggleControl, updateLineUrlParam } from './linie-anzeigen.js';
 import { createStaticLegend } from './legend_static.js';
 import { DATA_BASE_URL } from './config.js';
-import { setupPlayback } from './abspielen.js';
 import { showPlaces } from './historische-karten.js';
 import { showNoDataNotice } from './karten-hinweis.js';
 
@@ -341,5 +340,3 @@ function updateLineToggleIcon(isChecked) {
           lineToggleIcon.innerHTML = ''; // Beispiel: Icon immer leer
      }
 }
-
-setupPlayback('next-day', 3500);

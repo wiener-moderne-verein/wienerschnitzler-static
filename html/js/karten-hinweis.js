@@ -1,5 +1,5 @@
 // Hinweis auf der Karte, wenn für einen Zeitraum keine Orte verzeichnet sind.
-// Anders als alert() unterbricht er weder das Blättern noch das Abspielen.
+// Anders als alert() unterbricht er das Blättern nicht.
 const text = document.documentElement.lang === 'en'
   ? 'No places recorded for this period.'
   : 'Für diesen Zeitraum sind keine Aufenthaltsorte verzeichnet.';

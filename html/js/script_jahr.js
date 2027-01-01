@@ -2,7 +2,6 @@ import { map, createCircleMarkerDynamic, bindPopupEvents, clearGeoJsonLayers, ge
 import { setupLineToggleControl, updateLineUrlParam } from './linie-anzeigen.js';
 import { createStaticLegend } from './legend_static.js';
 import { DATA_BASE_URL } from './config.js';
-import { setupPlayback } from './abspielen.js';
 import { showPlaces } from './historische-karten.js';
 import { showNoDataNotice } from './karten-hinweis.js';
 
@@ -302,5 +301,3 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 });
-
-setupPlayback('next-year', 3500);

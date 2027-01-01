@@ -2,7 +2,6 @@ import { map, createCircleMarkerDynamic, bindPopupEvents, clearGeoJsonLayers, ge
 import { setupLineToggleControl } from './linie-anzeigen.js';
 import { createStaticLegend } from './legend_static.js';
 import { DATA_BASE_URL } from './config.js';
-import { setupPlayback } from './abspielen.js';
 import { showPlaces } from './historische-karten.js';
 
 // Array zur Verwaltung der Punkt-Layer
@@ -241,5 +240,3 @@ populateDecadeDropdown();
 // Initialisiere mit der Dekade aus der URL oder einem Standardwert (z. B. "1891")
 const initialDecade = getDecadeFromUrl() || '1891';
 setDecadeAndLoad(initialDecade);
-
-setupPlayback('next-decade', 3500);
