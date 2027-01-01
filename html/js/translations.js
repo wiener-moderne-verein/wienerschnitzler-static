@@ -34,4 +34,13 @@ export function t(key) {
     return value;
 }
 
-export default { t };
+/**
+ * Dateiname einer Seite in der Sprache der aktuellen Seite
+ * @param {string} base - Seitenname ohne Endung (z. B. 'tag' oder 'pmb168815')
+ * @returns {string} - 'tag.html' bzw. auf englischen Seiten 'tag-en.html'
+ */
+export function localPage(base) {
+    return document.documentElement.lang === 'en' ? `${base}-en.html` : `${base}.html`;
+}
+
+export default { t, localPage };

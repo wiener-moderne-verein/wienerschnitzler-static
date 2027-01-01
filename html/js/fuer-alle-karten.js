@@ -3,7 +3,7 @@
 // import { createLegend } from './filter_dauer.js';
 // import { displayFilteredGeoJsonType } from './script_gesamt_typen.js';
 
-import { t } from './translations.js';
+import { t, localPage } from './translations.js';
 import { DATA_BASE_URL } from './config.js';
 
 // Globale Map-Referenz
@@ -358,7 +358,7 @@ export function bindPopupEvents(feature, layer) {
 export function createPopupContent(feature) {
     const title = feature.properties.title || 'Kein Titel';
     const id = feature.properties.id || '#';
-    const titleLink = `<a href="${id}.html" target="_blank" class="text-decoration-none">${title}</a>`;
+    const titleLink = `<a href="${localPage(id)}" target="_blank" class="text-decoration-none">${title}</a>`;
 
     // Hole die rohen Timestamps (können als Array oder als String vorliegen)
     const datesRaw = feature.properties.timestamp || [];
@@ -400,7 +400,7 @@ export function createPopupContent(feature) {
     }
     if (filteredDates.length > 10) {
         const remainingCount = filteredDates.length - 10;
-        links += `<p style="text-align: right;">… <a href="${id}.html">${remainingCount} weitere</a></p>`;
+        links += `<p style="text-align: right;">… <a href="${localPage(id)}">${remainingCount} weitere</a></p>`;
     }
 
     // Prüfe, ob "tag.html" in der URL enthalten ist

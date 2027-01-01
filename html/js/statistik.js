@@ -1,4 +1,5 @@
 import { DATA_BASE_URL } from './config.js';
+import { localPage } from './translations.js';
 
 const lang = document.documentElement.lang || 'de';
 
@@ -184,7 +185,7 @@ function drawPlacesChart(mode) {
       onClick: (event, elements) => {
         if (!elements.length) return;
         const id = top[elements[0].index].properties.id;
-        if (id) window.location.href = `${id}.html`;
+        if (id) window.location.href = localPage(id);
       },
       onHover: (event, elements) => {
         event.native.target.style.cursor = elements.length ? 'pointer' : 'default';

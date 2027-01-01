@@ -1,4 +1,5 @@
 import { DATA_BASE_URL } from './config.js';
+import { localPage } from './translations.js';
 
 const cal = new CalHeatmap();
 const DECADE_LENGTH = 10;
@@ -64,7 +65,7 @@ function drawDecade(startYear) {
 
   cal.on('click', (event, timestamp, value) => {
     const formatted = window.dayjs(timestamp).format('YYYY-MM-DD');
-    window.location.href = `https://wienerschnitzler.org/tag.html#${formatted}`;
+    window.location.href = `${localPage('tag')}#${formatted}`;
   });
 
   updateActiveButton(startYear);
@@ -121,7 +122,7 @@ function drawComplete() {
 
   cal.on('click', (event, timestamp, value) => {
     const formatted = window.dayjs(timestamp).format('YYYY-MM-DD');
-    window.location.href = `https://wienerschnitzler.org/tag.html#${formatted}`;
+    window.location.href = `${localPage('tag')}#${formatted}`;
   });
 
   updateActiveButton('complete');

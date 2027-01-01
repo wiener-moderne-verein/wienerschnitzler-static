@@ -5,6 +5,7 @@ import { DATA_BASE_URL } from './config.js';
 
 // Array zur Verwaltung der Punkt-Layer
 let lineLayer; 
+let lineRequestId = 0; // Laufende Nummer, um verspätete Antworten zu erkennen
 
 // Funktion zum Laden der Punktdaten basierend auf einer Dekade
 function loadGeoJsonByDecade(decade) {
@@ -67,6 +68,7 @@ function loadLineGeoJsonByDecade(decade) {
   }
   
   const url = `${DATA_BASE_URL}/geojson/l_decades.geojson`;
+  const requestId = ++lineRequestId;
   
   fetch(url)
     .then(response => {
@@ -76,6 +78,9 @@ function loadLineGeoJsonByDecade(decade) {
       return response.json();
     })
     .then(data => {
+      // Inzwischen wurde neu geladen: verspätete Antwort verwerfen
+      if (requestId !== lineRequestId) return;
+
       // Filtere Features, deren Property "decade" mit dem gewünschten Wert beginnt
       const filteredFeatures = data.features.filter(feature =>
         feature.properties &&
@@ -115,12 +120,6 @@ function loadLineGeoJsonByDecade(decade) {
     });
 }
 
-// Hilfsfunktion zum Aktualisieren der Button-Beschriftung inklusive Info-Icon
-function updateLineToggleButtonLabel(button, visible) {
-    const labelText = visible ? 'Linie ausblenden' : 'Linie';
-    button.innerHTML = labelText;
-}
-
 // Funktion zur Aktualisierung des URL-Parameters "l" (optional)
 function updateLineUrlParam(state) {
   const params = new URLSearchParams(window.location.search);
@@ -147,8 +146,8 @@ function getDecadeFromUrl() {
 }
 
 // Diese Funktion setzt den Dropdown-Wert, aktualisiert das URL-Fragment,
-// entfernt den vorhandenen Linien-Layer und setzt den Switch (lineToggle) auf "aus",
-// bevor die neuen GeoJSON-Daten geladen werden.
+// und entfernt den vorhandenen Linien-Layer, bevor die neuen GeoJSON-Daten geladen werden.
+// Ob der Switch (lineToggle) ein- oder ausgeschaltet ist, bleibt beim Blättern erhalten.
 function setDecadeAndLoad(decade) {
     const decadeNum = parseInt(decade, 10);
     if (isNaN(decadeNum) || decadeNum < 1861 || decadeNum > 1921) {
@@ -163,10 +162,6 @@ function setDecadeAndLoad(decade) {
         map.removeLayer(lineLayer);
         lineLayer = null;
     }
-
-    const lineToggle = document.getElementById('lineToggle');
-    lineToggle.checked = false;
-    updateLineToggleButtonLabel(lineToggle, false);
 
     loadGeoJsonByDecade(decade);
     loadLineGeoJsonByDecade(decade);

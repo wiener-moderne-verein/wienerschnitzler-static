@@ -5,6 +5,7 @@ import { DATA_BASE_URL } from './config.js';
 
 const namedLineLayers = {}; // Behalten wir für die Verwaltung der Linienlayer bei
 let activeLineLayer = null; // Globale Variable für den aktuell aktiven Linien-Layer
+let lineRequestId = 0; // Laufende Nummer, um verspätete Antworten zu erkennen
 
 // Nur Map initialisieren, ohne automatische Datenladung
 if (!map) {
@@ -77,11 +78,9 @@ function loadLineGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
     });
     activeLineLayer = null; // Setze den aktiven Layer zurück
 
-    // Setze den Toggle zurück (Status wird später basierend auf URL/Standard gesetzt)
-    const lineToggle = document.getElementById('lineToggle');
-    // lineToggle.checked = false; // Initial nicht aktiv, außer URL sagt was anderes
-    lineToggle.checked = false;
-    lineToggle.disabled = true;
+    // Toggle während des Ladens sperren; ob er ein- oder ausgeschaltet ist, bleibt beim Blättern erhalten
+    document.getElementById('lineToggle').disabled = true;
+    const requestId = ++lineRequestId;
 
     fetch(url)
         .then(response => {
@@ -91,6 +90,9 @@ function loadLineGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
             return response.json();
         })
         .then(data => {
+            // Inzwischen wurde ein anderer Monat gewählt: verspätete Antwort verwerfen
+            if (requestId !== lineRequestId) return;
+
             // Filtere Features für den gewünschten Monat
             const filteredFeatures = data.features.filter(feature =>
                 feature.properties && feature.properties.month === month
@@ -98,16 +100,11 @@ function loadLineGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
 
             if (filteredFeatures.length === 0) {
                  console.log(`Keine Linien-Features für Monat ${month} gefunden.`);
-                 // Stelle sicher, dass der Toggle deaktiviert ist, wenn keine Daten da sind
-                 lineToggle.checked = false;
-                 lineToggle.disabled = true; // Optional: Toggle deaktivieren
-                 // Eventuell auch das Icon anpassen
-                 const lineToggleIcon = document.getElementById('lineToggleIcon');
-                 if (lineToggleIcon) lineToggleIcon.innerHTML = '';
-                 return; // Beenden, wenn keine Linien für den Monat existieren
+                 return; // Toggle bleibt gesperrt, wenn keine Linien für den Monat existieren
             }
 
-             lineToggle.disabled = false; // Toggle aktivieren, falls er deaktiviert war
+            const lineToggle = document.getElementById('lineToggle');
+            lineToggle.disabled = false;
 
             // Erstelle den neuen Linien-Layer
             const newLineLayer = L.geoJSON(filteredFeatures, {
@@ -126,13 +123,9 @@ function loadLineGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
             newLineLayer.layerName = layerName;
             namedLineLayers[layerName] = newLineLayer;
             activeLineLayer = newLineLayer; // Setze den globalen aktiven Layer
-            const params = new URLSearchParams(window.location.search);
-            const lineParam = params.get('l');
-            const shouldBeVisible = (lineParam === 'on');
+            const shouldBeVisible = lineToggle.checked;
 
             setupLineToggleControl(activeLineLayer, shouldBeVisible);
-
-             lineToggle.checked = shouldBeVisible; // Setze den Toggle-Status
 
             if (shouldBeVisible && activeLineLayer) {
                 activeLineLayer.addTo(map);
@@ -143,13 +136,8 @@ function loadLineGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
 
         })
         .catch(error => {
+            // Toggle bleibt bei Fehler gesperrt
             console.error("Error loading line GeoJSON:", error);
-            // Toggle deaktivieren bei Fehler
-            lineToggle.checked = false;
-            lineToggle.disabled = true;
-             const lineToggleIcon = document.getElementById('lineToggleIcon');
-             if (lineToggleIcon) lineToggleIcon.innerHTML = '';
-
         });
 }
 
@@ -229,6 +217,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // const loadButton = document.getElementById('load-data'); // Nicht mehr benötigt
     const prevButton = document.getElementById('prev-day');
     const nextButton = document.getElementById('next-day');
+
+    // Startzustand der Verbindungslinie aus der URL (?l=on)
+    if (new URLSearchParams(window.location.search).get('l') === 'on') {
+        document.getElementById('lineToggle').checked = true;
+    }
 
     // Jahre-Dropdown befüllen (Code unverändert)
     const startYear = 1862;
@@ -330,12 +323,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     }
      setMonthAndLoad(initialMonth); // Lädt, wenn Jahr NICHT der Platzhalter war
-
-  if (activeLineLayer) {
-  const params = new URLSearchParams(window.location.search);
-  const isVisible = params.get('l') === 'on';
-  setupLineToggleControl(activeLineLayer, isVisible);
-}
 
 }); 
 

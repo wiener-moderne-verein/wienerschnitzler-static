@@ -3,6 +3,7 @@ import {
 }
 from "https://unpkg.com/vis-timeline/standalone/esm/vis-timeline-graph2d.js";
 import { DATA_BASE_URL } from './config.js';
+import { localPage } from './translations.js';
 
 // Schwellenwert für den Typfilter: 10 Tage in Millisekunden
 const typeThreshold = 10 * 24 * 3600 * 1000;
@@ -230,7 +231,7 @@ fetch(`${DATA_BASE_URL}/json/wienerschnitzler_timeline.json`).then(response => r
             // Hole das Item-Objekt und verwende placeId für die Navigation
             const selectedItem = timelineItems.get(selectedItemId);
             if (selectedItem && selectedItem.placeId) {
-                window.location.href = `${selectedItem.placeId}.html`;
+                window.location.href = localPage(selectedItem.placeId);
             }
         }
     });

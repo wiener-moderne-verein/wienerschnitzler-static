@@ -38,7 +38,7 @@
             <meta property="og:url" content="{$page_url}"/>
         </xsl:if>
         <meta property="og:site_name" content="{$project_title}"/>
-        <meta property="og:image" content="{$og_image}"/>
+        <meta property="og:image" content="{concat($base_url, '/', $og_image)}"/>
         <meta property="og:image:alt"
             content="Wiener Schnitzler – Digitale Karte von Arthur Schnitzlers Aufenthalten in Wien"/>
         <meta property="og:image:width" content="1200"/>
@@ -47,7 +47,7 @@
         <meta name="twitter:card" content="summary_large_image"/>
         <meta name="twitter:title" content="{$html_title}"/>
         <meta name="twitter:description" content="{$page_description}"/>
-        <meta name="twitter:image" content="{$og_image}"/>
+        <meta name="twitter:image" content="{concat($base_url, '/', $og_image)}"/>
         <meta name="twitter:image:alt"
             content="Wiener Schnitzler – Digitale Karte von Arthur Schnitzlers Aufenthalten in Wien"/>
         <!-- Preload kritischer Ressourcen für bessere Performance -->

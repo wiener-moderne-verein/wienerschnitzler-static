@@ -137,7 +137,7 @@
                                                   <xsl:choose>
                                                   <xsl:when
                                                   test="mam:is-id-in-list(tei:placeName/@key)">
-                                                  <a href="{./tei:placeName/@key}.html">
+                                                  <a href="{local:get-url(string(./tei:placeName/@key))}">
                                                   <xsl:value-of select="./tei:placeName"/>
                                                   </a>
                                                   </xsl:when>
@@ -164,7 +164,7 @@
                                                 <li>
                                                   <xsl:element name="a">
                                                   <xsl:attribute name="href">
-                                                  <xsl:value-of select="concat(@xml:id, '.html')"/>
+                                                  <xsl:value-of select="local:get-url(string(@xml:id))"/>
                                                   </xsl:attribute>
                                                   <xsl:value-of select="$placeName"/>
                                                   </xsl:element>
