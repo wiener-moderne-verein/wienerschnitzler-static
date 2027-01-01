@@ -23,6 +23,16 @@ const map_cfg = {
   base_map_label: "Aktuelle Karte"
 };
 
+/* Ortsnamen alphabetisch; nicht identifizierte Orte ("?? […]") stehen immer am Ende */
+function sort_place_names(a, b, a_row, b_row, column, dir) {
+  const a_unknown = a.trim().startsWith("??");
+  const b_unknown = b.trim().startsWith("??");
+  if (a_unknown !== b_unknown) {
+    return (a_unknown ? 1 : -1) * (dir === "asc" ? 1 : -1);
+  }
+  return a.localeCompare(b, "de");
+}
+
 /*provide a list of your table columns and what tabulator should do with it
 this simply is passed over to tabulator, consult docs for more info */
 const columns = [
@@ -35,6 +45,7 @@ const columns = [
     },
     title: "Ortsname",
     field: "Ortsname",
+    sorter: sort_place_names,
     formatter: linkToDetailView,
     resizable: false,
   },
@@ -55,6 +66,8 @@ const columns = [
     },
     title: "Erwähnungen",
     field: "mentions",
+    sorter: "number",
+    headerSortStartingDir: "desc",
     formatter: "plaintext",
     resizable: true,
   },
@@ -151,7 +164,7 @@ const tabulator_cfg = {
   langs: langs,
   columns: columns,
   initialSort:[
-    {column:"Ortsname", dir:"asc"},
+    {column:"mentions", dir:"desc"},
   ],
   pagination: true,
   paginationMode: "local",

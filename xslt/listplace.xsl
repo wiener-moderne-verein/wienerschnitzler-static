@@ -97,7 +97,7 @@
                 <main class="container" id="main-content">
                     <div class="col">
                         <h1>
-                            <xsl:value-of select="$doc_title"/>
+                            <xsl:value-of select="tokenize($doc_title, ' \| ')[1]"/>
                         </h1>
                         <div id="map"/>
                         <table id="placesTable"
