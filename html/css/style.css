@@ -658,19 +658,147 @@ ul {
     }
     
     
-    #filter-time {
-  display: flex; /* Aktiviert Flexbox für den Container */
-  flex-wrap: wrap; /* Erlaubt den Buttons, in die nächste Zeile umzubrechen, wenn nicht genug Platz ist */
-  align-items: center; /* Zentriert die Elemente vertikal (nützlich, falls sie leicht unterschiedliche Höhen haben) */
-  gap: 0.5rem; /* Fügt einen Abstand zwischen den Flex-Items (Span + Buttons) hinzu (alternativ zu oder zusätzlich zu m-1) */
+/* Zeitfilter: zwei Regler auf einer Leiste */
+.year-range-output {
+    display: block;
+    font-weight: bold;
+}
+.year-range-track {
+    position: relative;
+    height: 32px;
+    margin: 4px 0 8px;
+}
+.year-range-track::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 10px;
+    right: 10px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #ccc var(--from), var(--projektfarbe) var(--from), var(--projektfarbe) var(--to), #ccc var(--to));
+}
+.year-range-track input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+    pointer-events: none; /* nur die Griffe reagieren, sonst verdeckt ein Regler den anderen */
+}
+.year-range-track input::-webkit-slider-runnable-track {
+    background: none;
+}
+.year-range-track input::-moz-range-track {
+    background: none;
+}
+.year-range-track input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    pointer-events: auto;
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--projektfarbe);
+    box-shadow: 0 0 0 1px var(--projektfarbe);
+    cursor: pointer;
+}
+.year-range-track input::-moz-range-thumb {
+    pointer-events: auto;
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: var(--projektfarbe);
+    box-shadow: 0 0 0 1px var(--projektfarbe);
+    cursor: pointer;
+}
+.year-range-track input:focus-visible {
+    outline: none;
+}
+.year-range-track input:focus-visible::-webkit-slider-thumb {
+    outline: 3px solid #1a73e8;
+    outline-offset: 2px;
+}
+.year-range-track input:focus-visible::-moz-range-thumb {
+    outline: 3px solid #1a73e8;
+    outline-offset: 2px;
 }
 
-/* Optional: Wenn du möchtest, dass das "Jahre"-Label etwas Abstand hat */
-#filter-time > span {
-  margin-right: 0.5rem; /* Fügt rechts vom "Jahre"-Label etwas Platz hinzu */
-  /* Das inline 'display: block;' im JS ist durch Flexbox nicht mehr nötig, schadet aber meist nicht */
+/* Legende der Aufenthaltstage */
+#legend .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 3px 8px;
+    min-height: 32px;
+    font-weight: normal;
+}
+#legend .legend-item span {
+    margin: 0;
+}
+.legend-swatch {
+    display: inline-flex;
+    justify-content: center;
+    width: 26px;
+}
+.legend-dot {
+    border: 1px solid #281900;
+    border-radius: 50%;
+}
+#legend.legend-interactive {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+#legend.legend-interactive .legend-item {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    color: #212529;
+}
+#legend.legend-interactive .legend-item:hover {
+    border-color: var(--projektfarbe);
+}
+#legend.legend-interactive .legend-item[data-min][aria-pressed="false"] {
+    background: #eee;
+    color: #595959;
+    text-decoration: line-through;
+}
+#legend.legend-interactive .legend-item[aria-pressed="false"] .legend-dot {
+    opacity: 0.3;
+}
+#legend.legend-interactive .legend-item:is([data-all], [data-none]) {
+    justify-content: center;
+}
+#legend.legend-interactive .legend-item:is([data-all], [data-none])[aria-pressed="true"] {
+    background: var(--projektfarbe);
+    color: white;
 }
 
+/* Knöpfe für Kartenausschnitte */
+.region-control {
+    display: flex;
+    background: white;
+}
+.region-control button {
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 0;
+    border-right: 1px solid #ccc;
+    background: white;
+    color: #212529;
+}
+.region-control button:last-child {
+    border-right: 0;
+}
+.region-control button:hover {
+    background: #f1ead7;
+}
 
 /*  Navigationsbuttons */
 /* Grundstil für die Navigationsbuttons */

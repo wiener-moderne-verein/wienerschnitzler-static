@@ -1,160 +1,112 @@
 import { displayFilteredGeoJsonImportance } from './script_gesamt.js';
 import { displayFilteredGeoJsonType } from './script_gesamt_typen.js';
 import { map } from './fuer-alle-karten.js';
+import { getSelectedYears, setYearRange } from './jahre-url.js';
 import { t } from './translations.js';
 
-const PROJEKTFARBE = '#6F5106';
-const INACTIVE_COLOR = '#ddd';
-
-function isTypenView() {
-  return window.location.href.includes("_typen");
+function refreshMap() {
+  window.location.pathname.includes('_typen')
+    ? displayFilteredGeoJsonType()
+    : displayFilteredGeoJsonImportance(map);
 }
 
-/*
-  Wir passen getSelectedYearsFromURL an:
-  - Wenn überhaupt kein "years"-Parameter vorhanden ist, geben wir null zurück,
-    was signalisiert, dass kein Filter explizit gesetzt wurde (also alle Jahre gelten).
-  - Ist der Parameter vorhanden und exakt "0", wird eine leere Menge zurückgegeben.
-*/
-function getSelectedYearsFromURL() {
-  const params = new URLSearchParams(window.location.search);
-  if (!params.has("years")) {
-    return null; // kein Filter gesetzt → alle Jahre ausgewählt
-  }
-  const yearsParam = params.get("years");
-  if (yearsParam === "0") {
-    return new Set(); // explizit keine Jahre ausgewählt
-  }
-  return new Set(yearsParam.split("_"));
+function createSlider(min, max, label) {
+  const input = document.createElement('input');
+  input.type = 'range';
+  input.min = min;
+  input.max = max;
+  input.step = 1;
+  input.setAttribute('aria-label', label);
+  return input;
 }
 
-// Globale Variable zum Speichern aller existierenden Jahre (als Strings)
-let allYears = new Set();
-
-/*
-  updateURLWithYears:
-  - Wenn alle Jahre ausgewählt sind, wird der Parameter entfernt (Standard = alle).
-  - Wenn keine Jahre ausgewählt sind, setzen wir explizit "years=0".
-  - Andernfalls wird die Liste der ausgewählten Jahre (mit "_" als Trenner) in die URL geschrieben.
-*/
-function updateURLWithYears(selectedYears) {
-  const params = new URLSearchParams(window.location.search);
-  
-  if (selectedYears.size === allYears.size) {
-    // Alle Jahre ausgewählt → Parameter entfernen
-    params.delete("years");
-  } else if (selectedYears.size === 0) {
-    // Explizit keine Jahre ausgewählt → "years=0"
-    params.set("years", "0");
-  } else {
-    params.set("years", Array.from(selectedYears).join("_"));
-  }
-  
-  window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
-}
-
-// Umschalten eines einzelnen Jahres im Filter
-function toggleYearFilter(year) {
-  let selectedYears = getSelectedYearsFromURL();
-  // Ist kein Filter gesetzt, gehen wir davon aus, dass alle Jahre ausgewählt sind.
-  if (selectedYears === null) {
-    selectedYears = new Set(allYears);
-  }
-
-  if (selectedYears.has(String(year))) {
-    selectedYears.delete(String(year));  // Jahr abwählen
-  } else {
-    selectedYears.add(String(year));       // Jahr auswählen
-  }
-
-  updateURLWithYears(selectedYears);
-  isTypenView() ? displayFilteredGeoJsonType() : displayFilteredGeoJsonImportance(map);
-}
-
-// Erzeugt den Zeit-Filter (Jahr-Buttons) inklusive der Buttons "(alle)" und "(keinen)"
+// Erzeugt den Zeitfilter: zwei Regler (von/bis) auf einer gemeinsamen Leiste.
+// Er wird nur einmal aufgebaut, damit der Tastaturfokus beim Filtern erhalten bleibt.
 export function createFilterTime(features) {
   const filter = document.getElementById('filter-time');
-  if (!filter) {
-    console.error("Fehler: Element mit ID 'filter-time' nicht gefunden!");
-    return;
-  }
-  filter.innerHTML = '';
-  
-  // Alle Jahre aus den Features ermitteln
-  const yearSet = new Set();
+  if (!filter || filter.querySelector('.year-range')) return;
+
+  let minYear = Infinity;
+  let maxYear = -Infinity;
   features.forEach(feature => {
-    if (Array.isArray(feature.properties.timestamp)) {
-      feature.properties.timestamp.forEach(date => {
-        const year = date.substring(0, 4);
-        yearSet.add(Number(year));
-      });
-    }
+    [].concat(feature.properties.timestamp || []).forEach(date => {
+      const year = Number(date.substring(0, 4));
+      if (year < minYear) minYear = year;
+      if (year > maxYear) maxYear = year;
+    });
   });
-  
-  // Sortierte Liste der Jahre (als Zahlen)
-  const years = Array.from(yearSet).sort((a, b) => a - b);
-  
-  // Alle Jahre global als Strings speichern
-  allYears = new Set(years.map(y => String(y)));
-  
-  // Hole die in der URL ausgewählten Jahre.
-  let selectedYears = getSelectedYearsFromURL();
-  if (selectedYears === null) {
-    // Kein Filter gesetzt → alle Jahre sind ausgewählt
-    selectedYears = new Set(allYears);
+  if (!Number.isFinite(minYear)) return;
+
+  const from = createSlider(minYear, maxYear, t('filter.year_from') || 'Von Jahr');
+  const to = createSlider(minYear, maxYear, t('filter.year_to') || 'Bis Jahr');
+
+  const output = document.createElement('output');
+  output.className = 'year-range-output';
+
+  const track = document.createElement('div');
+  track.className = 'year-range-track';
+  track.append(from, to);
+
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'btn btn-sm btn-outline-secondary';
+  reset.textContent = t('filter.all_years') || 'Alle Jahre';
+
+  const container = document.createElement('div');
+  container.className = 'year-range';
+  container.append(output, track, reset);
+  filter.replaceChildren(container);
+
+  const span = maxYear - minYear || 1;
+  function updateDisplay() {
+    const a = Number(from.value);
+    const b = Number(to.value);
+    output.textContent = a === b ? String(a) : `${a}–${b}`;
+    track.style.setProperty('--from', `${((a - minYear) / span) * 100}%`);
+    track.style.setProperty('--to', `${((b - minYear) / span) * 100}%`);
+    // Liegen beide Regler rechts übereinander, muss der linke greifbar bleiben
+    from.style.zIndex = a > minYear + span / 2 ? 2 : 1;
+    reset.disabled = getSelectedYears() === null && a === minYear && b === maxYear;
   }
 
-  // "Alle"-Toggle-Button
-  const allButton = document.createElement('button');
-  allButton.innerText = t('filter.all') || 'Alle';
-  allButton.classList.add('btn-filter', 'btn-filter-sm', 'm-1');
-  const allSelected = selectedYears.size === allYears.size;
-  allButton.style.backgroundColor = allSelected ? PROJEKTFARBE : INACTIVE_COLOR;
-  allButton.style.color = allSelected ? "white" : "black";
-  allButton.style.borderRadius = "1px";
-  allButton.style.transition = "background-color 0.2s, color 0.2s";
+  // Startwerte aus der URL
+  const selected = getSelectedYears();
+  const years = selected ? [...selected].map(Number).filter(y => y >= minYear && y <= maxYear) : [];
+  from.value = years.length ? Math.min(...years) : minYear;
+  to.value = years.length ? Math.max(...years) : maxYear;
+  updateDisplay();
+  if (years.length && years.length !== Number(to.value) - Number(from.value) + 1) {
+    // Älterer Link mit einzelnen Jahren: genau diese anzeigen, bis ein Regler bewegt wird
+    output.textContent = years.sort((a, b) => a - b).join(', ');
+  }
 
-  allButton.addEventListener('click', function () {
-    updateURLWithYears(new Set(allYears));
-    isTypenView() ? displayFilteredGeoJsonType() : displayFilteredGeoJsonImportance(map);
-  });
+  let timer;
+  function onInput(event) {
+    // Die Regler schieben einander nicht über Kreuz
+    if (Number(from.value) > Number(to.value)) {
+      if (event.target === from) from.value = to.value;
+      else to.value = from.value;
+    }
+    updateDisplay();
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const a = Number(from.value);
+      const b = Number(to.value);
+      if (a === minYear && b === maxYear) setYearRange();
+      else setYearRange(a, b);
+      updateDisplay();
+      refreshMap();
+    }, 200);
+  }
+  from.addEventListener('input', onInput);
+  to.addEventListener('input', onInput);
 
-  filter.appendChild(allButton);
-
-  // "Keine"-Toggle-Button
-  const noneButton = document.createElement('button');
-  noneButton.innerText = t('filter.none') || 'Keine';
-  noneButton.classList.add('btn-filter', 'btn-filter-sm', 'm-1');
-  const noneSelected = selectedYears.size === 0;
-  noneButton.style.backgroundColor = noneSelected ? PROJEKTFARBE : INACTIVE_COLOR;
-  noneButton.style.color = noneSelected ? "white" : "black";
-  noneButton.style.borderRadius = "1px";
-  noneButton.style.transition = "background-color 0.2s, color 0.2s";
-
-  noneButton.addEventListener('click', function () {
-    updateURLWithYears(new Set());
-    isTypenView() ? displayFilteredGeoJsonType() : displayFilteredGeoJsonImportance(map);
-  });
-
-  filter.appendChild(noneButton);
-
-  // Für jedes Jahr einen eigenen Toggle-Button erstellen
-  years.forEach(year => {
-    const yearButton = document.createElement('button');
-    yearButton.innerText = year;
-    yearButton.classList.add('btn-filter', 'btn-filter-sm', 'm-1');
-    const isSelected = selectedYears.has(String(year));
-    yearButton.style.backgroundColor = isSelected ? PROJEKTFARBE : INACTIVE_COLOR;
-    yearButton.style.color = isSelected ? "white" : "black";
-    yearButton.style.borderRadius = "1px";
-    yearButton.style.transition = "background-color 0.2s, color 0.2s";
-    yearButton.dataset.year = year;
-
-    // Beim Klick wird das jeweilige Jahr umgeschaltet.
-    yearButton.addEventListener('click', function () {
-      toggleYearFilter(year);
-    });
-
-    filter.appendChild(yearButton);
+  reset.addEventListener('click', () => {
+    clearTimeout(timer);
+    from.value = minYear;
+    to.value = maxYear;
+    setYearRange();
+    updateDisplay();
+    refreshMap();
   });
 }

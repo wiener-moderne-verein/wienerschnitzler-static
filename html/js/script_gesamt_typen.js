@@ -1,6 +1,7 @@
-import{initView, clearGeoJsonLayers, createCircleMarkerDynamic, bindPopupEvents, addGeoJsonLayer, map, populateLocationDropdown} from './fuer-alle-karten.js';
+import{initView, clearGeoJsonLayers, createCircleMarkerDynamic, bindPopupEvents, addGeoJsonLayer, map, populateLocationDropdown, showStartRegion} from './fuer-alle-karten.js';
 import { createFilterTime } from './filter_jahre.js';
 import { createFilterType } from './filter_typ.js';
+import { getSelectedYears } from './jahre-url.js';
 
 document.addEventListener('DOMContentLoaded', initView);
 
@@ -53,36 +54,11 @@ export function displayFilteredGeoJsonType() {
   // ============================
   // Jahre-Filter
   // ============================
-  let selectedYears;
-  if (!params.has("years")) {
-    // Kein "years"-Parameter → alle Jahre auswählen:
-    selectedYears = new Set();
-    window.geoJsonData.features.forEach(feature => {
-      if (Array.isArray(feature.properties.timestamp)) {
-        feature.properties.timestamp.forEach(date => {
-          selectedYears.add(date.substring(0, 4));
-        });
-      }
-    });
-  } else {
-    const yearsParam = params.get("years");
-    if (yearsParam === "0") {
-      // Explizit "(keinen)" gedrückt → keine Jahre ausgewählt
-      selectedYears = new Set();
-    } else {
-      selectedYears = new Set(yearsParam.split("_"));
-    }
-  }
-
-  // Filterung nach Jahren – analog zum Typen-Filter:
-  if (params.has("years")) {
-    if (selectedYears.size > 0) {
-      filteredFeatures = filteredFeatures.filter(feature =>
-        feature.properties.timestamp.some(date => selectedYears.has(date.substring(0, 4)))
-      );
-    } else {
-      filteredFeatures = [];
-    }
+  const selectedYears = getSelectedYears();
+  if (selectedYears !== null) {
+    filteredFeatures = filteredFeatures.filter(feature =>
+      [].concat(feature.properties.timestamp || []).some(date => selectedYears.has(date.substring(0, 4)))
+    );
   }
 
   // ============================
@@ -91,6 +67,7 @@ export function displayFilteredGeoJsonType() {
   clearGeoJsonLayers();
   createFilterType(window.geoJsonData.features);
   createFilterTime(window.geoJsonData.features);
+  showStartRegion();
 
   if (filteredFeatures.length === 0) {
     console.warn('Keine passenden Features gefunden.');
@@ -105,6 +82,5 @@ export function displayFilteredGeoJsonType() {
   }).addTo(map);
 
   addGeoJsonLayer(newLayer);
-  map.fitBounds(newLayer.getBounds());
 }
 

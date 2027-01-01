@@ -5,6 +5,7 @@
 
 import { t, localPage } from './translations.js';
 import { DATA_BASE_URL } from './config.js';
+import { getSelectedYears } from './jahre-url.js';
 
 // Globale Map-Referenz
 export let map;
@@ -28,6 +29,40 @@ export function initializeMapLarge() {
     subdomains: 'abcd',
     maxZoom: 18
   }).addTo(map);
+}
+
+// ===============================
+// Regionen: Startausschnitt und Knöpfe auf der Karte
+// ===============================
+const REGIONS = [
+  { key: 'vienna', label: 'Wien', bounds: [[48.15, 16.27], [48.28, 16.45]] },
+  { key: 'austria', label: 'Österreich', bounds: [[46.4, 9.5], [49.0, 17.2]] },
+  { key: 'europe', label: 'Europa', bounds: [[35, -10], [71, 32]] }
+];
+
+// Zeigt beim ersten Aufruf Wien und ergänzt die Regionsknöpfe. Danach bleibt der
+// Ausschnitt, den man gewählt hat, auch beim Filtern erhalten.
+let startRegionShown = false;
+export function showStartRegion() {
+  if (startRegionShown || !map) return;
+  startRegionShown = true;
+  map.fitBounds(REGIONS[0].bounds);
+
+  const control = L.control({ position: 'topright' });
+  control.onAdd = () => {
+    const group = L.DomUtil.create('div', 'leaflet-bar region-control');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', t('region.label') || 'Kartenausschnitt');
+    REGIONS.forEach(region => {
+      const button = L.DomUtil.create('button', '', group);
+      button.type = 'button';
+      button.textContent = t(`region.${region.key}`) || region.label;
+      button.addEventListener('click', () => map.fitBounds(region.bounds));
+    });
+    L.DomEvent.disableClickPropagation(group);
+    return group;
+  };
+  control.addTo(map);
 }
 
 // ===============================
@@ -122,39 +157,6 @@ function displayGeoJson(features, mode) {
 }
 
 
-
-// ===============================
-// Filter & Ansicht
-// ===============================
-function getSelectedYearsFromURL() {
-  const params = new URLSearchParams(window.location.search);
-  if (!params.has("years")) return null;
-  if (params.get("years") === "0") return new Set();
-  return new Set(params.get("years").split("_"));
-}
-
-function filterByYears(features) {
-  const selectedYears = getSelectedYearsFromURL();
-
-  if (selectedYears === null) return features; // keine Filter gesetzt
-
-  return features.filter(feature => {
-    const ts = feature.properties.timestamp;
-    const dates = Array.isArray(ts) ? ts : [ts];
-    return dates.some(date => selectedYears.has(date.substring(0, 4)));
-  });
-}
-
-function filterByImportance(features) {
-  const params = new URLSearchParams(window.location.search);
-  const min = params.has("min") ? Number(params.get("min")) : 0;
-  const max = params.has("max") ? Number(params.get("max")) : Infinity;
-
-  return features.filter(f => {
-    const imp = f.properties.importance || 0;
-    return imp >= min && imp <= max;
-  });
-}
 
 // ===============================
 // Öffentliche Init-Funktion
@@ -268,9 +270,14 @@ export function createCircleMarkerDynamic(attributeName) {
       radius = 6;
 
     } else if (attributeName === 'importance') {
-      const importance = typeof value === 'number' ? value : 0;
-      color = getColorByImportance(importance);
-      radius = 5 + (importance / 20000) * 10; // Radius zwischen 5 und ca. 15
+      const stayClass = getStayClass(value);
+      return L.circleMarker(latlng, {
+        radius: stayClass.radius,
+        color: '#281900', // dunkler Rand, damit helle und überlappende Punkte erkennbar bleiben
+        weight: 1,
+        fillColor: stayClass.color,
+        fillOpacity: 0.9
+      });
 
     } else if (attributeName === 'month') {
       // Monatschattierungen in Blau - extrahiere Monat aus timestamp
@@ -369,24 +376,12 @@ export function createPopupContent(feature) {
         allDates = [datesRaw];
     }
 
-    // Lese den URL-Parameter "years" aus
-    const params = new URLSearchParams(window.location.search);
-    let yearFilterPresent = false;
-    let selectedYears = [];
-    let filteredDates = allDates; // Standard: alle Tage werden genutzt
-    if (params.has("years") && params.get("years") !== "") {
-        yearFilterPresent = true;
-        const yearsParam = params.get("years");
-        if (yearsParam === "0") {
-            // "0" signalisiert, dass keine Jahre ausgewählt wurden
-            selectedYears = [];
-        } else {
-            // Erwartet wird z. B. "2018_2019_2020"
-            selectedYears = yearsParam.split("_").map(s => s.trim()).filter(s => s !== "");
-        }
-        // Filtere die Tage, sodass nur jene übrigbleiben, deren Jahr im Set der ausgewählten Jahre enthalten ist.
-        filteredDates = allDates.filter(date => selectedYears.includes(date.substring(0, 4)));
-    }
+    // Nur Tage in den ausgewählten Jahren berücksichtigen
+    const selectedYears = getSelectedYears();
+    const yearFilterPresent = selectedYears !== null;
+    const filteredDates = yearFilterPresent
+        ? allDates.filter(date => selectedYears.has(date.substring(0, 4)))
+        : allDates; // Standard: alle Tage werden genutzt
 
     // Anzahl der relevanten Aufenthaltstage (je nach Filter)
     const count = filteredDates.length;
@@ -413,7 +408,7 @@ export function createPopupContent(feature) {
         stayInfo = "";
     } else {
         if (yearFilterPresent) {
-            if (selectedYears.length === 0) {
+            if (selectedYears.size === 0) {
                 // Es wurde ein Jahresfilter gesetzt, aber keine Jahre ausgewählt
                 stayInfo = t('popup.no_stays') || 'Keine Aufenthalte ausgewählt.';
             } else {
@@ -477,14 +472,16 @@ export function populateLocationDropdown(features) {
     if (!locationSelect) {
         return;
     }
-    // Dropdown leeren
+    // Dropdown leeren, bisherige Auswahl merken
+    const previousValue = locationSelect.value;
     locationSelect.innerHTML = '';
 
-    // Füge den Auswahlpunkt "(alle)" an erster Stelle ein
-    const allOption = document.createElement('option');
-    allOption.value = 'europe'; // Dieser Wert wird später im Event-Listener abgefangen
-    allOption.textContent = t('location.all') || '(alle)';
-    locationSelect.appendChild(allOption);
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = t('location.choose') || 'Wähle einen Ort';
+    locationSelect.appendChild(placeholder);
 
     // Definiere die gewünschte Reihenfolge für bestimmte Bezirke (Beispiele: Wien, I., II. usw.)
     const forcedOrder = {
@@ -547,6 +544,7 @@ export function populateLocationDropdown(features) {
         const coords = feature.geometry.coordinates.slice().reverse();
         option.value = coords.join(',');
         option.textContent = feature.properties.title;
+        option.selected = option.value === previousValue;
         locationSelect.appendChild(option);
     });
 }
@@ -560,72 +558,37 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     locationSelect.addEventListener('change', function () {
-        // Prüfen, ob überhaupt ein Wert vorhanden ist
-        if (!this.value) {
-            // Keine Angabe vorhanden – Standardverhalten: Karte auf einen Standardbereich zentrieren
-            const defaultBounds = L.latLngBounds([34.5, -25.0], [71.0, 40.0]);
-            map.fitBounds(defaultBounds);
-            return;
-        }
-
-        if (this.value === 'europe') {
-            // Beispielhafte Bounds für ganz Europa – passe diese Werte bei Bedarf an
-            const europeBounds = L.latLngBounds([34.5, -25.0], [71.0, 40.0]);
-            map.fitBounds(europeBounds);
-        } else {
-            // Erwartet wird ein Wert im Format "lat,lon"
-            const [lat, lon] = this.value.split(',').map(Number);
-            map.setView([lat, lon], 14);
-        }
+        if (!this.value) return;
+        // Erwartet wird ein Wert im Format "lat,lon"
+        const [lat, lon] = this.value.split(',').map(Number);
+        map.setView([lat, lon], 14);
     });
 });
 
-// Farbpalette und Hilfsfunktionen zur Farbauswahl
-export const visibilityPalette = [
-    '#FFA500', // Orange
-    '#FF7F50', // Coral
-    '#ff5a64', // Morgenrot
-    '#FF4500', // Orangerot
-    '#FF0000', // Rot
-    '#FF1493', // Deep Pink
-    '#FF69B4', // Hot Pink
-    '#FF00FF', // Magenta
-    '#aaaafa', // Medium Orchid
-    '#8A2BE2', // Blue Violet
-    '#9400D3', // Dark Violet
-    '#49274b', // Dark Orchid
-    '#8B008B', // Dark Magenta
-    '#800080', // Purple
-    '#4B0082', // Indigo
-    '#73cee5', // Dark Slate Blue
-    '#0000FF', // Blau
-    '#0000CD', // Medium Blue
-    '#00008B', // Dark Blue
-    '#000080', // Navy
-    '#191970', // Midnight Blue
-    '#82d282', // Dark Green
-    '#228B22', // Forest Green
-    '#2E8B57', // Sea Green
-    '#006400', // Dark Green
-    '#556B2F'  // Dark Olive Green
+// Stufen für die Zahl der Aufenthaltstage: eine Farbe von hell nach dunkel, dazu wachsende Punkte
+export const stayClasses = [
+    { min: 1, color: '#CF9F33', radius: 4 },
+    { min: 2, color: '#B28422', radius: 5 },
+    { min: 5, color: '#956B14', radius: 6 },
+    { min: 20, color: '#78530B', radius: 7.5 },
+    { min: 100, color: '#5C3E05', radius: 9 },
+    { min: 500, color: '#412A02', radius: 11 },
+    { min: 2000, color: '#281900', radius: 13 }
 ];
 
-// Schwellenwerte für die Farbauswahl
-export const thresholds = [1, 2, 3, 4, 5, 10, 15, 25, 35, 50, 75, 100, 150, 250, 400, 600, 1000, 1500, 2500, 4000, 5000, 6000, 10000, 15000, 20000, 30000, 50000];
+/** Stufe, zu der eine Zahl von Aufenthaltstagen gehört */
+export function getStayClass(days) {
+    return stayClasses.findLast(stayClass => (days || 0) >= stayClass.min) || stayClasses[0];
+}
 
-// Funktion zur Auswahl der Farbe basierend auf der Wichtigkeit (1 bis 5000)
-export function getColorByImportance(importance) {
-    if (importance === undefined) {
-        return '#FF0000';
-    }
-    // Finde den höchsten Schwellenwert, der kleiner oder gleich importance ist
-    for (let i = thresholds.length - 1; i >= 0; i--) {
-        if (importance >= thresholds[i]) {
-            return visibilityPalette[i];
-        }
-    }
-    // Fallback: wenn importance < kleinster Schwellenwert, verwende erste Farbe
-    return visibilityPalette[0];
+/** Beschriftung einer Stufe, z. B. "5–19" */
+export function stayClassLabel(stayClass) {
+    const format = n => n.toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE');
+    const next = stayClasses[stayClasses.indexOf(stayClass) + 1];
+    if (!next) return `${t('legend.from') || 'ab'} ${format(stayClass.min)}`;
+    return next.min - 1 === stayClass.min
+        ? format(stayClass.min)
+        : `${format(stayClass.min)}–${format(next.min - 1)}`;
 }
 
 // Farbpalette für verschiedene Typen

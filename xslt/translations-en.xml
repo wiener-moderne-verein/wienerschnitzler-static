@@ -164,7 +164,7 @@
     <text key="gesamt.meta_description">Interactive map of all days Arthur Schnitzler stayed at locations, sorted by frequency. Visualization of {AUFENTHALTE_COUNT} georeferenced stays at {ORTE_COUNT} locations.</text>
     <text key="gesamt.heading">Number of Schnitzler's Stays</text>
     <text key="gesamt.legend_title">Days of Stay</text>
-    <text key="gesamt.legend_info">The color of the dot indicates the total number of documented days of stay at this location.</text>
+    <text key="gesamt.legend_info">The darker and larger the dot, the more days of stay are documented at this place overall. Click a level to hide or show it.</text>
     <text key="gesamt.filter_time">Time Period (Years)</text>
     <text key="gesamt.location_select_title">Location Selection</text>
     <text key="gesamt.location_select_label">Select location:</text>
@@ -198,6 +198,14 @@
     <!-- JavaScript translations -->
     <text key="js.filter.all">All</text>
     <text key="js.filter.none">None</text>
+    <text key="js.filter.all_years">All years</text>
+    <text key="js.filter.year_from">From year</text>
+    <text key="js.filter.year_to">To year</text>
+    <text key="js.legend.from">from</text>
+    <text key="js.region.label">Map section</text>
+    <text key="js.region.vienna">Vienna</text>
+    <text key="js.region.austria">Austria</text>
+    <text key="js.region.europe">Europe</text>
     <text key="js.location.all">(all)</text>
     <text key="js.popup.one_day">One day of stay</text>
     <text key="js.popup.days">days of stay</text>

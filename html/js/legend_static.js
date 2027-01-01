@@ -1,38 +1,33 @@
-import { visibilityPalette, thresholds } from './fuer-alle-karten.js';
+import { stayClasses, stayClassLabel } from './fuer-alle-karten.js';
 
-// Funktion zum Erstellen einer statischen (nicht-interaktiven) Legende
+// Punkt in Farbe und Größe der Stufe, wie auf der Karte
+export function createLegendSwatch(stayClass) {
+  const size = stayClass.radius * 2;
+  const dot = document.createElement('span');
+  dot.className = 'legend-dot';
+  dot.style.width = `${size}px`;
+  dot.style.height = `${size}px`;
+  dot.style.backgroundColor = stayClass.color;
+
+  const swatch = document.createElement('span');
+  swatch.className = 'legend-swatch';
+  swatch.setAttribute('aria-hidden', 'true');
+  swatch.appendChild(dot);
+  return swatch;
+}
+
+// Nicht-interaktive Legende; zeigt nur Stufen, die im Zeitraum vorkommen können
 export function createStaticLegend(maxImportance) {
   const legend = document.getElementById('legend');
   if (!legend) return;
 
-  legend.innerHTML = '';
-
-  // Erstelle alle Schwellenwert-Items (ohne "Alle" und "Keine" Buttons)
-  for (let i = 0; i < thresholds.length; i++) {
-    const threshold = thresholds[i];
-    const color = visibilityPalette[i];
-
-    const legendItem = document.createElement('span');
-    legendItem.style.display = 'inline-flex';
-    legendItem.style.alignItems = 'center';
-    legendItem.style.marginRight = '10px';
-    legendItem.style.marginBottom = '5px';
-    legendItem.style.padding = '3px';
-
-    const colorBox = document.createElement('span');
-    colorBox.style.width = '20px';
-    colorBox.style.height = '20px';
-    colorBox.style.backgroundColor = color;
-    colorBox.style.marginRight = '5px';
-    colorBox.style.border = '1px solid #ccc';
-
-    const label = document.createElement('span');
-    label.innerText = threshold;
-    label.style.userSelect = 'none';
-
-    legendItem.appendChild(colorBox);
-    legendItem.appendChild(label);
-
-    legend.appendChild(legendItem);
-  }
+  const items = stayClasses
+    .filter(stayClass => stayClass.min <= Math.max(maxImportance, 1))
+    .map(stayClass => {
+      const item = document.createElement('span');
+      item.className = 'legend-item';
+      item.append(createLegendSwatch(stayClass), stayClassLabel(stayClass));
+      return item;
+    });
+  legend.replaceChildren(...items);
 }
