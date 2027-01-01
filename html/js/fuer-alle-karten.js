@@ -39,8 +39,17 @@ export function initializeMapLarge() {
 const REGIONS = [
   { key: 'vienna', label: 'Wien', bounds: [[48.15, 16.27], [48.28, 16.45]] },
   { key: 'austria', label: 'Österreich', bounds: [[46.4, 9.5], [49.0, 17.2]] },
-  { key: 'europe', label: 'Europa', bounds: [[35, -10], [71, 32]] }
+  { key: 'europe', label: 'Ganz Europa', bounds: [[35.5, -10], [71, 31]] }
 ];
+
+// Füllt die Karte möglichst ganz mit der Region. Nur in ganzen Zoomstufen bliebe
+// Europa je nach Fenstergröße ein kleiner Fleck in der Mitte.
+function showRegion(bounds) {
+  const { zoomSnap } = map.options;
+  map.options.zoomSnap = 0.25;
+  map.fitBounds(bounds);
+  map.options.zoomSnap = zoomSnap;
+}
 
 // Zeigt beim ersten Aufruf Wien und ergänzt die Regionsknöpfe. Danach bleibt der
 // Ausschnitt, den man gewählt hat, auch beim Filtern erhalten.
@@ -59,7 +68,7 @@ export function showStartRegion() {
       const button = L.DomUtil.create('button', '', group);
       button.type = 'button';
       button.textContent = t(`region.${region.key}`) || region.label;
-      button.addEventListener('click', () => map.fitBounds(region.bounds));
+      button.addEventListener('click', () => showRegion(region.bounds));
     });
     L.DomEvent.disableClickPropagation(group);
     return group;
