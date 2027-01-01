@@ -808,11 +808,6 @@ ul {
     font-size: 0.875rem;
 }
 
-.playback-button {
-    align-self: flex-start;
-    margin-bottom: 1rem;
-}
-
 /* Knöpfe für Kartenausschnitte */
 /* Kacheln minimal überlappen lassen: sonst helle Linien bei gebrochenen Zoomstufen */
 #map-large .leaflet-tile-pane .leaflet-tile {
