@@ -84,11 +84,13 @@ const HABITS = [
 
 const MIN_TRIP_DAYS = 3;
 
-// Sommer, die in den Daten nur pauschal eingetragen sind (jeder Tag derselbe Ort);
+// Zeiträume, die in den Daten nur pauschal eingetragen sind (jeder Tag derselbe Ort);
 // sie erscheinen nicht unter den Abwesenheiten
 const BLANKET_PERIODS = [
   ['1871-07-01', '1871-08-31'], // Rigi Kulm
+  ['1872-06-01', '1872-06-30'], // Altaussee
   ['1873-06-14', '1873-08-31'], // Bad Vöslau
+  ['1874-07-01', '1874-07-31'], // Bad Vöslau
 ];
 const LONGEST_TRIPS = 15;
 

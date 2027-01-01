@@ -370,7 +370,7 @@
     <text key="statistik.season.heading">Through the year</text>
     <text key="statistik.season.description">When was Schnitzler away from Vienna? Share of documented days without a stay in Vienna by month, 1880–1931.</text>
     <text key="statistik.trips.heading">Absences from Vienna</text>
-    <text key="statistik.trips.description">At least three consecutive days without a stay in Vienna. Days of departure and return on which he was also in Vienna are not counted. The summers of 1871 and 1873 are left out because only blanket entries exist for them. The municipalities with the most days are listed, with the number of days in brackets; click on a period to open the map for its first month.</text>
+    <text key="statistik.trips.description">At least three consecutive days without a stay in Vienna. Days of departure and return on which he was also in Vienna are not counted. The summers of 1871 and 1873 as well as June 1872 and July 1874 are left out because only blanket entries exist for them. The municipalities with the most days are listed, with the number of days in brackets; click on a period to open the map for its first month.</text>
     <text key="statistik.habits.coffee">Coffee houses</text>
     <text key="statistik.habits.restaurant">Restaurants and inns</text>
     <text key="statistik.habits.theatre">Theatre and opera</text>
