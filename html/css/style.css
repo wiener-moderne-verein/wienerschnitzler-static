@@ -949,3 +949,72 @@ ul {
 .faq-answer p:last-child {
     margin-bottom: 0;
 }
+/* === Suche === */
+.place-search {
+    position: relative;
+    min-width: 230px;
+}
+.navbar .place-search {
+    margin: 0 8px;
+}
+.place-search-list {
+    position: absolute;
+    z-index: 1100; /* über den Bedienelementen der Karte */
+    top: calc(100% + 4px);
+    right: 0;
+    left: 0;
+    max-height: 70vh;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    font-size: 1rem;
+}
+@media (min-width: 992px) {
+    .navbar .place-search-list {
+        left: auto;
+        width: 400px;
+    }
+}
+.place-search-list a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 4px;
+    color: #212529;
+    text-decoration: none;
+}
+.place-search-list a:hover,
+.place-search-list [aria-selected="true"] a {
+    background: #f1ead7;
+}
+.place-search-title {
+    display: block;
+    font-weight: bold;
+}
+.place-search-detail,
+.place-search-note {
+    color: #595959;
+    font-size: 0.875rem;
+}
+.place-search-detail + .place-search-note::before {
+    content: "· ";
+}
+.place-search-message {
+    padding: 8px 10px;
+    color: #595959;
+    font-size: 0.875rem;
+}
+
+/* === Einstiege auf der Startseite === */
+.index-entry {
+    margin-top: 1.25rem;
+}
+.index-entry-button,
+.index-entry-button:hover {
+    background-color: var(--projektfarbe);
+    color: white;
+}
