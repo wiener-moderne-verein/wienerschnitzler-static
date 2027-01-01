@@ -850,6 +850,25 @@ ul {
     color: inherit; /* Erbt die Farbe vom Button (also schwarz) */
 }
 
+/* === Ortsseiten: Eckdaten der Aufenthalte === */
+.place-profile {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 40px;
+    margin: 1.5rem 0;
+    text-align: center;
+}
+.place-profile dt {
+    color: #595959;
+    font-size: 0.875rem;
+    font-weight: normal;
+}
+.place-profile dd {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
 /* === Details/Summary Styling === */
 /* FAQ Container */
 .faq-container {

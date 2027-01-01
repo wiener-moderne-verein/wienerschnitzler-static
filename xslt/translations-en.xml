@@ -384,6 +384,13 @@
     <text key="place.map">Map</text>
     <text key="place.affiliations">Affiliations</text>
     <text key="place.stays">Stays</text>
+    <text key="place.nearby">Nearby</text>
+    <text key="place.nearby_same">at the same location</text>
+    <text key="place.profile_days">Days of stay</text>
+    <text key="place.profile_years">Years with stays</text>
+    <text key="place.profile_first">First record</text>
+    <text key="place.profile_last">Last record</text>
+    <text key="place.profile_only">Only record</text>
     <text key="place.close_map">Close map</text>
     <text key="place.openstreetmap_aria">OpenStreetMap - opens in new window</text>
     <text key="place.openstreetmap">OpenStreetMap</text>
