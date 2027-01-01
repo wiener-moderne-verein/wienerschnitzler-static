@@ -62,6 +62,8 @@ let tagebuchDates = []; // Liste der Tagebuch-Daten
 
 // Sprache aus dem HTML-Element lesen (wird von XSLT gesetzt)
 const lang = document.documentElement.lang || 'de';
+// Endung für Ortsseiten in der Sprache der aktuellen Seite
+const pageSuffix = lang === 'en' ? '-en.html' : '.html';
 
 // Map Initialisierung - komplett eigenständig
 function initializeMapLarge() {
@@ -98,10 +100,10 @@ function formatIsoDateWithWeekday(dateStr) {
     const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const months = ['January', 'February', 'March', 'April', 'May', 'June',
                     'July', 'August', 'September', 'October', 'November', 'December'];
-    return `${weekdays[date.getDay()]}, ${day} ${months[month - 1]} ${year}`;
+    return `${weekdays[date.getUTCDay()]}, ${day} ${months[month - 1]} ${year}`;
   }
   const weekdays = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-  return `${weekdays[date.getDay()]}, dem ${day}.${month}.${year}`;
+  return `${weekdays[date.getUTCDay()]}, dem ${day}.${month}.${year}`;
 }
 
 // Funktion, die anhand des Datums den entsprechenden Wohnsitz aus dem Array sucht
@@ -214,7 +216,7 @@ function bindPopupEvents(feature, layer) {
 function createPopupContent(feature) {
   const title = feature.properties.title || 'Kein Titel';
   const id = feature.properties.id || '#';
-  const titleLink = `<a href="${id}.html" target="_blank" class="text-decoration-none">${title}</a>`;
+  const titleLink = `<a href="${id}${pageSuffix}" target="_blank" class="text-decoration-none">${title}</a>`;
 
   // Tag-Seite zeigt keine Aufenthaltstage an
   const stayInfo = "";
@@ -288,7 +290,7 @@ function updateUrlParameter(key, value) {
 
 // Hilfsfunktion: Link zu einem Ort erstellen
 function makePlaceLink(id, name) {
-  return `<a href="${encodeURIComponent(id)}.html">${name}</a>`;
+  return `<a href="${encodeURIComponent(id)}${pageSuffix}">${name}</a>`;
 }
 
 // Hilfsfunktion: Liste von Orten mit "und"/"and" vor dem letzten verbinden
@@ -351,9 +353,9 @@ function updateMapInhaltText(features, date, name, hierarchy) {
         const createLinkText = (feature) => feature.properties.title || feature.properties.id;
         const conjunction = lang === 'en' ? 'and' : 'und';
         const placeList = filteredFeatures.length === 1
-          ? `<a href="${encodeURIComponent(filteredFeatures[0].properties.id)}.html">${createLinkText(filteredFeatures[0])}</a>.`
-          : filteredFeatures.slice(0, -1).map(f => `<a href="${encodeURIComponent(f.properties.id)}.html">${createLinkText(f)}</a>`).join(', ') +
-            ` ${conjunction} <a href="${encodeURIComponent(filteredFeatures[filteredFeatures.length - 1].properties.id)}.html">${createLinkText(filteredFeatures[filteredFeatures.length - 1])}</a>.`;
+          ? `<a href="${encodeURIComponent(filteredFeatures[0].properties.id)}${pageSuffix}">${createLinkText(filteredFeatures[0])}</a>.`
+          : filteredFeatures.slice(0, -1).map(f => `<a href="${encodeURIComponent(f.properties.id)}${pageSuffix}">${createLinkText(f)}</a>`).join(', ') +
+            ` ${conjunction} <a href="${encodeURIComponent(filteredFeatures[filteredFeatures.length - 1].properties.id)}${pageSuffix}">${createLinkText(filteredFeatures[filteredFeatures.length - 1])}</a>.`;
         textContent = lang === 'en'
           ? `<p>On ${dateWithWeekday}, Schnitzler was in ${placeList}</p>`
           : `<p>Am ${dateWithWeekday} war Schnitzler in ${placeList}</p>`;
@@ -416,12 +418,19 @@ function loadGeoJsonByDate(date) {
 
   fetch(url)
     .then(response => {
+      if (response.status === 404) {
+        // Für Tage ohne dokumentierten Aufenthalt gibt es keine Datei
+        return { type: 'FeatureCollection', features: [] };
+      }
       if (!response.ok) {
-        throw new Error(`GeoJSON für ${date} nicht gefunden.`);
+        throw new Error(`GeoJSON für ${date} konnte nicht geladen werden (Status ${response.status}).`);
       }
       return response.json();
     })
     .then(data => {
+      // Inzwischen wurde ein anderer Tag gewählt: verspätete Antwort verwerfen
+      if (currentlyLoadingDate !== date) return;
+
       const featuresWithID = [];
       const name = data.features[0]?.properties?.name || date;
       const hierarchy = data.hierarchy || null;
@@ -487,10 +496,19 @@ function loadGeoJsonByDate(date) {
     })
     .catch(error => {
       console.error('Error loading GeoJSON:', error);
+      // Nicht den Text des vorigen Tages stehen lassen
+      const mapInhaltTextDiv = document.getElementById('map-inhalt-text');
+      if (currentlyLoadingDate === date && mapInhaltTextDiv) {
+        mapInhaltTextDiv.textContent = lang === 'en'
+          ? 'Data could not be loaded.'
+          : 'Die Daten konnten nicht geladen werden.';
+      }
     })
     .finally(() => {
       // Ermögliche neue Aufrufe nach Abschluss
-      currentlyLoadingDate = null;
+      if (currentlyLoadingDate === date) {
+        currentlyLoadingDate = null;
+      }
     });
 }
 
@@ -574,8 +592,10 @@ function formatDateToISO(date) {
 }
 
 function changeDateByDays(currentDate, days) {
+  // In UTC rechnen: new Date('JJJJ-MM-TT') ist Mitternacht UTC. Mit Ortszeit bliebe man
+  // an historischen Zeitumstellungen (z. B. 30.4.1916) hängen oder überspränge einen Tag.
   const date = new Date(currentDate);
-  date.setDate(date.getDate() + days);
+  date.setUTCDate(date.getUTCDate() + days);
   return formatDateToISO(date);
 }
 
