@@ -259,6 +259,9 @@
                                 attribution: '&amp;copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &amp;copy; <a href="https://carto.com/attributions">CARTO</a>'
                                 }).addTo(map);
                                 var marker = L.marker([Number(lat), Number(long)]).addTo(map);
+                                import('./js/historische-karten.js').then(function (module) {
+                                    if (module.isInVienna(Number(lat), Number(long))) module.addHistoricMaps(map);
+                                });
                             </script>
                             
                         </xsl:if>

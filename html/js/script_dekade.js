@@ -2,13 +2,18 @@ import { map, createCircleMarkerDynamic, bindPopupEvents, clearGeoJsonLayers, ge
 import { setupLineToggleControl } from './linie-anzeigen.js';
 import { createStaticLegend } from './legend_static.js';
 import { DATA_BASE_URL } from './config.js';
+import { setupPlayback } from './abspielen.js';
+import { showPlaces } from './historische-karten.js';
 
 // Array zur Verwaltung der Punkt-Layer
 let lineLayer; 
 let lineRequestId = 0; // Laufende Nummer, um verspätete Antworten zu erkennen
 
 // Funktion zum Laden der Punktdaten basierend auf einer Dekade
+let requestedDecade = null; // zuletzt angeforderte Dekade; verspätete Antworten werden verworfen
+
 function loadGeoJsonByDecade(decade) {
+    requestedDecade = decade;
     const startYear = decade;
     const endYear = parseInt(decade, 10) + 9;
     const url = `${DATA_BASE_URL}/geojson/${encodeURIComponent(startYear)}-${encodeURIComponent(endYear)}.geojson`;
@@ -23,6 +28,7 @@ function loadGeoJsonByDecade(decade) {
             return response.json();
         })
         .then(data => {
+            if (decade !== requestedDecade) return;
             // 🔁 Features nach importance aufsteigend sortieren (weniger wichtig zuerst)
             data.features.sort((a, b) => {
                 const impA = a.properties?.importance ?? 0;
@@ -40,7 +46,7 @@ function loadGeoJsonByDecade(decade) {
             geoJsonLayers.push(newLayer);
 
             if (newLayer.getLayers().length > 0) {
-                map.fitBounds(newLayer.getBounds());
+                showPlaces(map, newLayer.getBounds());
             } else {
                 console.warn('Keine gültigen Features gefunden.');
             }
@@ -234,3 +240,5 @@ populateDecadeDropdown();
 // Initialisiere mit der Dekade aus der URL oder einem Standardwert (z. B. "1891")
 const initialDecade = getDecadeFromUrl() || '1891';
 setDecadeAndLoad(initialDecade);
+
+setupPlayback('next-decade', 3500);

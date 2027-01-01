@@ -6,6 +6,7 @@
 import { t, localPage } from './translations.js';
 import { DATA_BASE_URL } from './config.js';
 import { getSelectedYears } from './jahre-url.js';
+import { addHistoricMaps } from './historische-karten.js';
 
 // Globale Map-Referenz
 export let map;
@@ -29,6 +30,7 @@ export function initializeMapLarge() {
     subdomains: 'abcd',
     maxZoom: 18
   }).addTo(map);
+  addHistoricMaps(map);
 }
 
 // ===============================

@@ -65,6 +65,15 @@ const lang = document.documentElement.lang || 'de';
 // Endung für Ortsseiten in der Sprache der aktuellen Seite
 const pageSuffix = lang === 'en' ? '-en.html' : '.html';
 
+// Historische Stadtpläne (Modul, daher dynamisch geladen)
+const historicMaps = import('./historische-karten.js');
+
+function showPlaces(bounds) {
+  historicMaps
+    .then(module => module.showPlaces(map, bounds))
+    .catch(() => map.fitBounds(bounds));
+}
+
 // Map Initialisierung - komplett eigenständig
 function initializeMapLarge() {
   if (map) {
@@ -480,9 +489,9 @@ function loadGeoJsonByDate(date) {
       console.log(`Debug: Aktuell ${geoJsonLayers.length} Layer in geoJsonLayers`);
 
       if (pointsLayer.getLayers().length > 0) {
-        map.fitBounds(pointsLayer.getBounds());
+        showPlaces(pointsLayer.getBounds());
       } else if (lineVisible && lineLayer.getLayers().length > 0) {
-        map.fitBounds(lineLayer.getBounds());
+        showPlaces(lineLayer.getBounds());
       }
 
       updateMapInhaltText(featuresWithID, date, name, hierarchy);
@@ -617,6 +626,9 @@ document.getElementById('next-day').addEventListener('click', function () {
 // Map initialisieren
 initializeMapLarge();
 setupLineToggleControl();
+historicMaps.then(module => module.addHistoricMaps(map));
+import('./abspielen.js').then(module =>
+  module.setupPlayback('next-day', 2500, () => document.getElementById('date-input').value >= '1931-10-21'));
 
 // Initial laden
 const initialDate = getDateFromUrl() || '1895-01-23';
