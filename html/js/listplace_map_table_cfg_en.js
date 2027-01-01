@@ -207,7 +207,7 @@ let tms_cfg = {
 /*define the way you want to created an popup lable on the map
 you have full acces to row data via row.getData() and can write html as in example below*/
 function get_bold_name(row) {
-  let label_string = `<a href="${row.linkToEntity}.html">${row['Place Name']}</a>`;
+  let label_string = `<a href="${row.linkToEntity}-en.html">${row['Place Name']}</a>`;
   return label_string;
 }
 
@@ -221,7 +221,7 @@ function linkToDetailView (cell) {
   var cellData = cell.getData()
   var linkValue = row.linkToEntity
   var linkText = cellData['Place Name']
-  var theLink = `<a href="${linkValue}.html">${linkText}</a>`
+  var theLink = `<a href="${linkValue}-en.html">${linkText}</a>`
   return theLink
 }
 

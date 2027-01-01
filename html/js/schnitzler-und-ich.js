@@ -1,5 +1,6 @@
 import { initializeMapLarge , map } from './fuer-alle-karten.js';
 import { DATA_BASE_URL } from './config.js';
+import { localPage } from './translations.js';
 
 const geojsonUrl = `${DATA_BASE_URL}/geojson/wienerschnitzler_distinctPlaces.geojson`;
 
@@ -57,7 +58,7 @@ function displayNearestLocation(lat, lon) {
             : nearest.timestamps;
 
         const link = nearest.id 
-            ? `<a href="${nearest.id}.html" target="_blank">${nearest.name}</a>` 
+            ? `<a href="${localPage(nearest.id)}" target="_blank">${nearest.name}</a>` 
             : nearest.name;
 
         displayResult(link, nearest.distance, timestamps);
