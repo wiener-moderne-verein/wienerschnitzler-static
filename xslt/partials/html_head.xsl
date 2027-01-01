@@ -8,10 +8,11 @@
         <xsl:param name="page_description" select="$project_title"/>
         <xsl:param name="page_url"/>
         <xsl:param name="page_type" select="'WebPage'"/>
+        <xsl:param name="robots"
+            select="'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'"/>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <meta name="robots"
-            content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+        <meta name="robots" content="{$robots}"/>
         <meta name="google-site-verification" content="2TRK7_cqGM_A6eA9XsIgPb8hcA-ui3FZN3GkVFHsyEQ" />
         <link rel="icon" href="{$project_logo}" sizes="any"/>
         <title>

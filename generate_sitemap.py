@@ -108,6 +108,10 @@ def generate_sitemap():
         if base == '404':
             continue
 
+        # Spaziergänge sind noch nicht veröffentlicht
+        if base == 'spaziergaenge' or base.startswith('spaziergang-'):
+            continue
+
         # Skip if we already processed this base (avoid adding both DE and EN separately)
         if base in processed_bases:
             continue

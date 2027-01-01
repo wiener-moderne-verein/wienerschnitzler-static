@@ -54,6 +54,7 @@
 
     <!-- Suche -->
     <text key="search.placeholder">Ort, Person oder Datum</text>
+    <text key="search.button">Suchen</text>
     <text key="search.label">Nach Ort, Bewohner:in oder Datum suchen</text>
 
     <!-- Navigation: Language -->
@@ -166,6 +167,21 @@
     <!-- Aria Labels -->
     <text key="aria.main_navigation">Hauptnavigation</text>
     <text key="aria.opens_new_window">öffnet in neuem Fenster</text>
+
+    <!-- Spaziergänge -->
+    <text key="walks.title">Spaziergänge durch Schnitzlers Wien</text>
+    <text key="walks.meta_description">Vier Spaziergänge durch Arthur Schnitzlers Wien: Kaffeehäuser, Theater, Wohnungen und die Nachbarschaft im Cottage, mit Karte und Tagebuchstellen.</text>
+    <text key="walks.intro">Vier Wege durch die Stadt, zusammengestellt aus den Aufenthaltsdaten und dem Tagebuch. Jede Station erzählt von einem bestimmten Tag.</text>
+    <text key="walks.stops">Stationen</text>
+    <text key="walks.all">Alle Spaziergänge</text>
+    <text key="walks.map_label">Karte mit den Stationen des Spaziergangs</text>
+    <text key="walks.show_on_map">Auf der Karte zeigen</text>
+    <text key="walks.day_map">Karte zu diesem Tag</text>
+    <text key="walks.diary">Tagebuch</text>
+    <text key="walks.one_day">1 Aufenthaltstag</text>
+    <text key="walks.days">Aufenthaltstage</text>
+    <text key="walks.distance_note">Entfernungen in Luftlinie; der Weg zu Fuß ist etwas länger. Die Linie auf der Karte zeigt nur die Reihenfolge. Nicht jedes Haus steht heute noch.</text>
+    <text key="walks.source_note">Zitate aus Arthur Schnitzlers Tagebuch in der Originalschreibung.</text>
 
     <!-- gesamt.xsl - Map of stays -->
     <text key="gesamt.title">Karte der Aufenthaltstage | Wiener Schnitzler</text>

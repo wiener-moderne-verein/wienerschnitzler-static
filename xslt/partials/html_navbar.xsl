@@ -33,6 +33,12 @@
                     <xsl:value-of select="local:translate('search.label')"/>
                 </xsl:attribute>
             </input>
+            <button type="submit" class="place-search-button">
+                <xsl:attribute name="aria-label">
+                    <xsl:value-of select="local:translate('search.button')"/>
+                </xsl:attribute>
+                <i class="bi bi-search" aria-hidden="true"/>
+            </button>
         </form>
     </xsl:template>
 

@@ -61,6 +61,8 @@ jobs:
           "http://localhost:8000/listplace.html"
           "http://localhost:8000/listplace-en.html"
           "http://localhost:8000/gesamt.html"
+          "http://localhost:8000/spaziergaenge.html"
+          "http://localhost:8000/spaziergang-kaffeehaeuser.html"
           "http://localhost:8000/impressum.html"
           "http://localhost:8000/kontakt.html"
         )
