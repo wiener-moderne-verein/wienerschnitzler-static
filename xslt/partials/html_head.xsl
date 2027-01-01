@@ -136,6 +136,24 @@
     "isBasedOn": [
         {
             "@type": "Dataset",
+            "name": "Arthur Schnitzler: Georeferenzierte Aufenthaltsdaten (1862–1931)",
+            "description": "Georeferenzierte Tagesdaten zu den Aufenthaltsorten Arthur Schnitzlers während seines Erwachsenenlebens.",
+            "identifier": "https://doi.org/10.5281/zenodo.20309135",
+            "url": "https://doi.org/10.5281/zenodo.20309135",
+            "creator": [
+                {
+                    "@type": "Person",
+                    "name": "Martin Anton Müller"
+                },
+                {
+                    "@type": "Person",
+                    "name": "Laura Untner"
+                }
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+            "@type": "Dataset",
             "name": "Schnitzler Tagebuch",
             "description": "Digitale Edition des Tagebuchs von Arthur Schnitzler (1879–1931), herausgegeben vom Austrian Centre for Digital Humanities and Cultural Heritage.",
             "url": "https://schnitzler-tagebuch.acdh.oeaw.ac.at/",

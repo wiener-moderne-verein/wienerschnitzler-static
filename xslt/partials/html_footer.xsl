@@ -21,6 +21,18 @@
                         <i><xsl:value-of select="local:translate('footer.citation_date')"/></i>
                         <xsl:text>).</xsl:text>
                     </p>
+                    <p class="mt-2">
+                        <xsl:attribute name="lang">
+                            <xsl:value-of select="$language"/>
+                        </xsl:attribute>
+                        <xsl:value-of select="local:translate('footer.data_label')"/>
+                        <xsl:text> </xsl:text>
+                        <a href="https://doi.org/10.5281/zenodo.20309135">https://doi.org/10.5281/zenodo.20309135</a>
+                        <br/>
+                        <xsl:value-of select="local:translate('footer.license_label')"/>
+                        <xsl:text> </xsl:text>
+                        <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+                    </p>
                     <div class="col-md-5 text-start mb-4">
                         <img src="./images/wmv-logo-white.jpg" class="img-fluid my-2" width="150" height="auto">
                             <xsl:attribute name="alt">

@@ -148,6 +148,8 @@
     <text key="footer.citation_label">Zitiervorschlag:</text>
     <text key="footer.citation_text">Martin Anton Müller, Laura Untner: Wiener Schnitzler – Schnitzlers Wien. Eine geografische Verortung von Arthur Schnitzler. Wien, Berlin 2025, https://wienerschnitzler.org/ (Zugriff am</text>
     <text key="footer.citation_date">Datum</text>
+    <text key="footer.data_label">Forschungsdaten (DOI):</text>
+    <text key="footer.license_label">Lizenz:</text>
     <text key="footer.wmv_alt">Logo des Wiener Moderne Vereins</text>
     <text key="footer.wmv_text">Ein Projekt von: Wiener Moderne Verein</text>
     <text key="footer.stadt_wien_alt">Logo der Kulturabteilung der Stadt Wien</text>
