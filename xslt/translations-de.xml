@@ -370,7 +370,7 @@
     <text key="statistik.season.heading">Jahreslauf</text>
     <text key="statistik.season.description">Wann war Schnitzler nicht in Wien? Anteil der belegten Tage ohne Wien-Aufenthalt je Monat, 1880–1931.</text>
     <text key="statistik.trips.heading">Abwesenheiten von Wien</text>
-    <text key="statistik.trips.description">Mindestens drei aufeinanderfolgende Tage ohne Wien-Aufenthalt. An- und Abreisetage, an denen er auch in Wien war, sind nicht mitgezählt. Genannt sind die Gemeinden mit den meisten Tagen, in Klammern deren Zahl; ein Klick auf den Zeitraum öffnet die Karte des ersten Monats.</text>
+    <text key="statistik.trips.description">Mindestens drei aufeinanderfolgende Tage ohne Wien-Aufenthalt. An- und Abreisetage, an denen er auch in Wien war, sind nicht mitgezählt. Die Sommer 1871 und 1873 fehlen, weil dafür nur pauschale Angaben vorliegen. Genannt sind die Gemeinden mit den meisten Tagen, in Klammern deren Zahl; ein Klick auf den Zeitraum öffnet die Karte des ersten Monats.</text>
     <text key="statistik.habits.coffee">Kaffeehaus</text>
     <text key="statistik.habits.restaurant">Restaurants und Gasthäuser</text>
     <text key="statistik.habits.theatre">Theater und Oper</text>

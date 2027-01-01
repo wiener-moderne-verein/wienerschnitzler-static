@@ -83,6 +83,13 @@ const HABITS = [
 ];
 
 const MIN_TRIP_DAYS = 3;
+
+// Sommer, die in den Daten nur pauschal eingetragen sind (jeder Tag derselbe Ort);
+// sie erscheinen nicht unter den Abwesenheiten
+const BLANKET_PERIODS = [
+  ['1871-07-01', '1871-08-31'], // Rigi Kulm
+  ['1873-06-14', '1873-08-31'], // Bad Vöslau
+];
 const LONGEST_TRIPS = 15;
 
 let features = [];
@@ -380,7 +387,9 @@ function findTrips() {
       trips.push(current);
     }
   });
-  return trips.filter(days => days.length >= MIN_TRIP_DAYS);
+  const isBlanket = days => BLANKET_PERIODS
+    .some(([from, to]) => days[0] >= from && days.at(-1) <= to);
+  return trips.filter(days => days.length >= MIN_TRIP_DAYS && !isBlanket(days));
 }
 
 // Die Gemeinden mit den meisten Tagen; Ortsteile, Regionen und Länder bleiben weg
