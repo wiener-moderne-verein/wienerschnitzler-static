@@ -148,6 +148,8 @@
     <text key="footer.citation_label">Citation:</text>
     <text key="footer.citation_text">Martin Anton Müller, Laura Untner: Wiener Schnitzler – Schnitzler's Vienna. A geographical mapping of Arthur Schnitzler. Vienna, Berlin 2025, https://wienerschnitzler.org/ (accessed</text>
     <text key="footer.citation_date">date</text>
+    <text key="footer.data_label">Research data (DOI):</text>
+    <text key="footer.license_label">License:</text>
     <text key="footer.wmv_alt">Logo of Wiener Moderne Verein</text>
     <text key="footer.wmv_text">A project by: Wiener Moderne Verein</text>
     <text key="footer.stadt_wien_alt">Logo of the Cultural Department of the City of Vienna</text>
