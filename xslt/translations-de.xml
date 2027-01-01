@@ -20,7 +20,6 @@
     <text key="nav.places.directory">Verzeichnis</text>
     <text key="nav.places.missing">Nicht identifizierte Orte</text>
     <text key="nav.places.schnitzler_and_me">Schnitzler und ich</text>
-    <text key="nav.places.walks">Spaziergänge</text>
     <text key="nav.places.kepler">Kepler.gl</text>
 
     <!-- Navigation: Zeiträume -->
@@ -101,12 +100,6 @@
     <text key="index.card_missing_img_alt">Liste von Ortsnamen aus Tagebuch und Briefen, die noch keiner geografischen Position zugeordnet werden konnten</text>
     <text key="index.card_missing_text">Nicht immer wurden wir fündig. Hier sind derzeit</text>
     <text key="index.card_missing_link">nicht identifizierte Orte</text>
-
-    <text key="index.card_walks_aria">Zu den Spaziergängen</text>
-    <text key="index.card_walks_img_alt">Karte der Wiener Innenstadt mit acht nummerierten Stationen, verbunden durch eine gestrichelte Linie</text>
-    <text key="index.card_walks_text">Kaffeehäuser, Theater, Nachbarn: vier</text>
-    <text key="index.card_walks_link">Spaziergänge</text>
-    <text key="index.card_walks_text_after">durch Schnitzlers Wien.</text>
 
     <text key="index.card_schnitzler_and_me_aria">Zu Schnitzler und ich</text>
     <text key="index.card_schnitzler_and_me_img_alt">Interaktive Funktion zur Berechnung, an welchem Ort Ihnen Schnitzler zeitlich am nächsten war</text>

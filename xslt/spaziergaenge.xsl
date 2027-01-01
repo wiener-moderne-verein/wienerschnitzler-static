@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Übersicht der Spaziergänge und je Spaziergang eine Seite; Inhalt in spaziergaenge.xml -->
+<!-- Übersicht der Spaziergänge und je Spaziergang eine Seite; Inhalt in spaziergaenge.xml.
+     Noch nicht veröffentlicht: Die Seiten sind nur über ihre Adresse erreichbar (kein Menüpunkt,
+     keine Kachel auf der Startseite, nicht in der Sitemap, noindex). -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:math="http://www.w3.org/2005/xpath-functions/math"
@@ -91,6 +93,7 @@
                     <xsl:with-param name="html_title" select="concat(local:translate('walks.title'), ' | Wiener Schnitzler')"/>
                     <xsl:with-param name="page_description" select="local:translate('walks.meta_description')"/>
                     <xsl:with-param name="page_url" select="concat($base_url, '/', local:get-url('spaziergaenge'))"/>
+                    <xsl:with-param name="robots" select="'noindex'"/>
                 </xsl:call-template>
             </head>
             <body>
@@ -145,6 +148,7 @@
                         <xsl:with-param name="html_title" select="concat(local:text(title), ' | Wiener Schnitzler')"/>
                         <xsl:with-param name="page_description" select="local:text(intro)"/>
                         <xsl:with-param name="page_url" select="concat($base_url, '/', $filename)"/>
+                        <xsl:with-param name="robots" select="'noindex'"/>
                     </xsl:call-template>
                 </head>
                 <body>
