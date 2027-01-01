@@ -21,7 +21,7 @@
                         <i><xsl:value-of select="local:translate('footer.citation_date')"/></i>
                         <xsl:text>).</xsl:text>
                     </p>
-                    <p>
+                    <p class="mt-2">
                         <xsl:attribute name="lang">
                             <xsl:value-of select="$language"/>
                         </xsl:attribute>
