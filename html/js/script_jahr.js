@@ -2,6 +2,9 @@ import { map, createCircleMarkerDynamic, bindPopupEvents, clearGeoJsonLayers, ge
 import { setupLineToggleControl, updateLineUrlParam } from './linie-anzeigen.js';
 import { createStaticLegend } from './legend_static.js';
 import { DATA_BASE_URL } from './config.js';
+import { setupPlayback } from './abspielen.js';
+import { showPlaces } from './historische-karten.js';
+import { showNoDataNotice } from './karten-hinweis.js';
 
 // Globale Variablen und Funktionen
 let lineLayer =[]; // Für den Linien-Layer
@@ -29,7 +32,11 @@ function getYearFromUrl() {
 }
 
 // Funktion zum Laden von GeoJSON basierend auf einem Jahr
+let latestRequest = 0; // Antworten auf ältere Anfragen werden verworfen
+
 function loadGeoJsonByYear(year) {
+    const request = ++latestRequest;
+    showNoDataNotice(false);
     const url = `${DATA_BASE_URL}/geojson/${year}.geojson`;
 
     clearGeoJsonLayers(); // Vorherige Layer entfernen
@@ -37,16 +44,16 @@ function loadGeoJsonByYear(year) {
     fetch(url)
         .then(response => {
             if (!response.ok) {
-                console.error(`GeoJSON für ${year} nicht gefunden.`);
-                alert(`Keine Punktdaten für das Jahr ${year} gefunden.`);
+                if (request === latestRequest) showNoDataNotice(true);
                 throw new Error(`GeoJSON für ${year} nicht gefunden.`);
             }
             return response.json();
         })
         .then(data => {
+            if (request !== latestRequest) return;
             if (!data.features || data.features.length === 0) {
                 console.warn(`Keine gültigen Features für ${year} gefunden.`);
-                alert(`Keine Punktdaten für das Jahr ${year} vorhanden.`);
+                showNoDataNotice(true);
                 return;
             }
 
@@ -70,7 +77,7 @@ function loadGeoJsonByYear(year) {
             geoJsonLayers.push(newLayer);
 
             if (newLayer.getLayers().length > 0) {
-                map.fitBounds(newLayer.getBounds());
+                showPlaces(map, newLayer.getBounds());
             }
 
             // Maximalen Wert für die Wichtigkeit bestimmen
@@ -295,3 +302,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 });
+
+setupPlayback('next-year', 3500);

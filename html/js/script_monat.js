@@ -2,6 +2,9 @@ import { map, createCircleMarkerDynamic, bindPopupEvents, clearGeoJsonLayers, ge
 import { setupLineToggleControl, updateLineUrlParam } from './linie-anzeigen.js';
 import { createStaticLegend } from './legend_static.js';
 import { DATA_BASE_URL } from './config.js';
+import { setupPlayback } from './abspielen.js';
+import { showPlaces } from './historische-karten.js';
+import { showNoDataNotice } from './karten-hinweis.js';
 
 const namedLineLayers = {}; // Behalten wir für die Verwaltung der Linienlayer bei
 let activeLineLayer = null; // Globale Variable für den aktuell aktiven Linien-Layer
@@ -12,7 +15,11 @@ if (!map) {
   initializeMapLarge();
 }
 
+let latestRequest = 0; // Antworten auf ältere Anfragen werden verworfen
+
 function loadGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
+    const request = ++latestRequest;
+    showNoDataNotice(false);
     const url = `${DATA_BASE_URL}/geojson/${month}.geojson`;
 
     // Entferne vorherige Punkt-Layer und Legende
@@ -20,15 +27,14 @@ function loadGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
 
     fetch(url).then(response => {
         if (!response.ok) {
-            // Zeige eine Meldung an, statt nur in der Konsole
-            console.error(`GeoJSON für ${month} nicht gefunden.`);
-            alert(`Für ${month} wurden keine Punktdaten gefunden.`);
+            if (request === latestRequest) showNoDataNotice(true);
             throw new Error(`GeoJSON für ${month} nicht gefunden.`);
         }
         return response.json();
     }).then(data => {
+        if (request !== latestRequest) return;
         if (data.features.length === 0) {
-             alert(`Für ${month} wurden keine Punktdaten gefunden.`);
+             showNoDataNotice(true);
              return; // Frühzeitig beenden, wenn keine Features da sind
         }
 
@@ -46,7 +52,7 @@ function loadGeoJsonByMonth(month) { // Erwartet "YYYY-MM"
         geoJsonLayers.push(newLayer);
 
         if (newLayer.getLayers().length > 0) {
-            map.fitBounds(newLayer.getBounds());
+            showPlaces(map, newLayer.getBounds());
         }
 
         // Optional: Legende etc. erstellen
@@ -336,4 +342,4 @@ function updateLineToggleIcon(isChecked) {
      }
 }
 
-
+setupPlayback('next-day', 3500);
