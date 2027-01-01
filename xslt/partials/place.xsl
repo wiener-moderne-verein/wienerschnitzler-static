@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tei="http://www.tei-c.org/ns/1.0"
-    xmlns:mam="whatever" xmlns:local="http://dse-static.foo.bar" version="2.0" exclude-result-prefixes="xsl tei xs local">
+    xmlns:math="http://www.w3.org/2005/xpath-functions/math"
+    xmlns:mam="whatever" xmlns:local="http://dse-static.foo.bar" version="2.0" exclude-result-prefixes="xsl tei xs local math">
     <xsl:import href="./shared.xsl"/>
     <xsl:import href="./LOD-idnos.xsl"/>
     <xsl:param name="currentDocumentIds" as="xs:string*"
@@ -10,6 +11,125 @@
         select="document('../data/editions/xml/wienerschnitzler_distinctPlaces.xml')/tei:TEI/tei:text/tei:body/tei:listPlace"
         as="node()"/>
     <xsl:param select="document('../utils/index_days.xml')" name="tb-days"/>
+    <xsl:key name="stays-by-place" match="tei:place" use="@xml:id"/>
+
+    <!-- === Orte in der Nähe === -->
+    <!-- Breite und Länge eines Orts als Zahlen; leer, wenn er keine Koordinaten hat -->
+    <xsl:function name="mam:coords" as="xs:double*">
+        <xsl:param name="place" as="element()"/>
+        <xsl:sequence
+            select="
+                for $part in tokenize(normalize-space($place/tei:location[@type = 'coords'][1]/tei:geo[1]), ' ')
+                return
+                    number(replace($part, ',', '.'))"
+        />
+    </xsl:function>
+    <!-- Länder, Städte, Bezirke u. Ä. (GeoNames-Klassen A und P) haben keine sinnvolle Entfernung -->
+    <xsl:function name="mam:is-area" as="xs:boolean">
+        <xsl:param name="place" as="element()"/>
+        <xsl:sequence select="exists($place/tei:desc[@type = 'entity_type'][matches(., '(^|\()[AP]\.')])"/>
+    </xsl:function>
+    <!-- Rasterfelder von 0,01 Grad, damit nicht jeder Ort mit jedem verglichen wird -->
+    <xsl:key name="place-by-cell"
+        match="tei:place[count(mam:coords(.)) = 2][not(mam:is-area(.))]"
+        use="concat(floor(mam:coords(.)[1] * 100), '_', floor(mam:coords(.)[2] * 100))"/>
+
+    <xsl:template name="nearby_places">
+        <xsl:variable name="radius" select="500"/>
+        <xsl:variable name="here" select="."/>
+        <xsl:variable name="coords" select="mam:coords(.)"/>
+        <xsl:if test="count($coords) = 2 and not(mam:is-area(.))">
+            <xsl:variable name="metres-per-degree" select="111195"/>
+            <xsl:variable name="lon-scale" select="math:cos($coords[1] * math:pi() div 180)"/>
+            <xsl:variable name="candidates" as="element()*">
+                <xsl:for-each select="
+                        for $dy in -1 to 1, $dx in -2 to 2
+                        return
+                            concat(floor($coords[1] * 100) + $dy, '_', floor($coords[2] * 100) + $dx)">
+                    <xsl:sequence select="key('place-by-cell', ., root($here))"/>
+                </xsl:for-each>
+            </xsl:variable>
+            <xsl:variable name="nearby" as="element()*">
+                <xsl:for-each select="$candidates except $here">
+                    <xsl:variable name="other" select="mam:coords(.)"/>
+                    <xsl:variable name="distance" select="
+                            math:sqrt(math:pow(($other[1] - $coords[1]) * $metres-per-degree, 2)
+                            + math:pow(($other[2] - $coords[2]) * $metres-per-degree * $lon-scale, 2))"/>
+                    <xsl:if test="$distance le $radius">
+                        <near id="{@xml:id}" name="{normalize-space(tei:placeName[1])}"
+                            distance="{$distance}"/>
+                    </xsl:if>
+                </xsl:for-each>
+            </xsl:variable>
+            <xsl:if test="exists($nearby)">
+                <div id="in-der-naehe" style="margin-bottom:35px; margin-top:50px;">
+                    <h2 class="mb-3"><xsl:value-of select="local:translate('place.nearby')"/></h2>
+                    <ul>
+                        <xsl:for-each select="$nearby">
+                            <xsl:sort select="number(@distance)" data-type="number"/>
+                            <xsl:sort select="@name"/>
+                            <xsl:if test="position() le 8">
+                                <li>
+                                    <a href="{local:get-url(string(@id))}"><xsl:value-of select="@name"/></a>
+                                    <xsl:text> </xsl:text>
+                                    <span class="text-muted">
+                                        <xsl:choose>
+                                            <!-- Entfernung auf 10 m gerundet -->
+                                            <xsl:when test="number(@distance) lt 5">
+                                                <xsl:value-of select="local:translate('place.nearby_same')"/>
+                                            </xsl:when>
+                                            <xsl:otherwise>
+                                                <xsl:value-of select="concat(round(number(@distance) div 10) * 10, ' m')"/>
+                                            </xsl:otherwise>
+                                        </xsl:choose>
+                                    </span>
+                                </li>
+                            </xsl:if>
+                        </xsl:for-each>
+                    </ul>
+                </div>
+            </xsl:if>
+        </xsl:if>
+    </xsl:template>
+
+    <!-- Eckdaten der Aufenthalte: Tage, Jahre, erster und letzter Nachweis -->
+    <xsl:template name="stay_profile">
+        <xsl:param name="events" as="element()*"/>
+        <xsl:variable name="first" select="$events[@when = min($events/xs:date(@when))][1]"/>
+        <xsl:variable name="last" select="$events[@when = max($events/xs:date(@when))][1]"/>
+        <xsl:variable name="years" select="distinct-values($events/substring(@when, 1, 4))"/>
+        <dl class="place-profile">
+            <div>
+                <dt><xsl:value-of select="local:translate('place.profile_days')"/></dt>
+                <dd><xsl:value-of select="count($events)"/></dd>
+            </div>
+            <xsl:if test="count($events) gt 1">
+                <div>
+                    <dt><xsl:value-of select="local:translate('place.profile_years')"/></dt>
+                    <dd><xsl:value-of select="count($years)"/></dd>
+                </div>
+            </xsl:if>
+            <xsl:for-each select="if (count($events) gt 1) then ($first, $last) else $first">
+                <div>
+                    <dt>
+                        <xsl:value-of select="local:translate(
+                            if (count($events) = 1) then 'place.profile_only'
+                            else if (position() = 1) then 'place.profile_first' else 'place.profile_last')"/>
+                    </dt>
+                    <dd>
+                        <a href="{local:get-url('tag')}#{@when}">
+                            <xsl:value-of select="
+                                    if ($language = 'en') then
+                                        format-date(xs:date(@when), '[D] [MNn] [Y]', 'en', (), ())
+                                    else
+                                        replace(tei:eventName, '^[^,]+,\s*', '')"/>
+                        </a>
+                    </dd>
+                </div>
+            </xsl:for-each>
+        </dl>
+    </xsl:template>
+
     <xsl:template match="tei:place" name="place_detail">
         <xsl:variable name="placeName1" select="tei:placeName[1]" as="xs:string"/>
         <xsl:variable name="current-xml-id" select="@xml:id" as="xs:string"/>
@@ -20,13 +140,21 @@
             </xsl:choose>
         </xsl:variable>
 
+        <xsl:variable name="events"
+            select="key('stays-by-place', $current-xml-id, root($distinctPlaces))[1]/tei:listEvent/tei:event"/>
+        <xsl:if test="exists($events)">
+            <xsl:call-template name="stay_profile">
+                <xsl:with-param name="events" select="$events"/>
+            </xsl:call-template>
+        </xsl:if>
+
         <!-- Inhaltsverzeichnis -->
         <div class="text-center my-4">
             <xsl:if test="./tei:location[@type = 'coords']/tei:geo">
                 <a href="#karte" class="btn btn-outline-secondary btn-sm mx-2"><xsl:value-of select="local:translate('place.map')"/></a>
             </xsl:if>
             <a href="#zugehoerigkeiten" class="btn btn-outline-secondary btn-sm mx-2"><xsl:value-of select="local:translate('place.affiliations')"/></a>
-            <xsl:if test="$distinctPlaces/tei:place[@xml:id = $current-xml-id]/tei:listEvent/tei:event[1]">
+            <xsl:if test="$events[1]">
                 <a href="#aufenthalte" class="btn btn-outline-secondary btn-sm mx-2"><xsl:value-of select="local:translate('place.stays')"/></a>
             </xsl:if>
         </div>
@@ -221,12 +349,13 @@
                             </xsl:if>
             </table>
         </div>
+        <xsl:call-template name="nearby_places"/>
         <div>
             <xsl:if
-                test="$distinctPlaces/tei:place[@xml:id = $current-xml-id]/tei:listEvent/tei:event[1]">
+                test="$events[1]">
                 <xsl:variable name="anzahl-aufenthalte" as="xs:int">
                     <xsl:value-of
-                        select="count($distinctPlaces/tei:place[@xml:id = $current-xml-id]/tei:listEvent/tei:event)"
+                        select="count($events)"
                     />
                 </xsl:variable>
                 <div id="aufenthalte" style="margin-bottom:35px; margin-top:50px;">
@@ -252,16 +381,16 @@
                                     <xsl:value-of select="
                                             max(for $year in $years
                                             return
-                                                count($distinctPlaces/tei:place[@xml:id = $current-xml-id]/tei:listEvent/tei:event[year-from-date(@when) = $year]))"
+                                                count($events[year-from-date(@when) = $year]))"
                                     />
                                 </xsl:variable>
                                 <xsl:if test="$max-count &gt; 0">
                                     <!-- Schrittweite für die Y-Achse berechnen -->
                                     <xsl:variable name="y-step" select="
-                                            if ($max-count > 100) then
-                                                25
-                                            else
-                                                10"/>
+                                            if ($max-count gt 100) then 25
+                                            else if ($max-count gt 20) then 10
+                                            else if ($max-count gt 5) then 5
+                                            else 1"/>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="100%"
                                         height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="svg-title svg-desc">
                                         <title id="svg-title"><xsl:value-of select="local:translate('place.svg_title')"/></title>
@@ -270,11 +399,6 @@
                                         <line x1="50" y1="10" x2="50" y2="250" stroke="black"/>
                                         <line x1="50" y1="250" x2="950" y2="250" stroke="black"/>
                                         <!-- Dynamische Y-Achsen-Beschriftungen mit Zwischenstrichen -->
-                                        <xsl:variable name="y-step" select="
-                                                if ($max-count > 100) then
-                                                    25
-                                                else
-                                                    10"/>
                                         <xsl:variable name="max-steps"
                                             select="xs:integer(floor($max-count div $y-step))"/>
                                         <!-- Haupt- und Zwischenstriche auf der Y-Achse -->
@@ -292,7 +416,7 @@
                                                 <xsl:value-of select="$count"/>
                                             </text>
                                             <!-- Zwischenstriche -->
-                                            <xsl:for-each select="1 to 4">
+                                            <xsl:for-each select="(1 to 4)[$y-step gt 1][$count + . * $y-step div 5 le $max-count]">
                                                 <xsl:variable name="sub-step"
                                                   select="$count + (. * $y-step div 5)"/>
                                                 <line x1="47"
@@ -331,14 +455,16 @@
                                             <xsl:variable name="year" select="."/>
                                             <xsl:variable name="count-year-events" as="xs:int">
                                                 <xsl:value-of
-                                                  select="count($distinctPlaces/tei:place[@xml:id = $current-xml-id]/tei:listEvent/tei:event[year-from-date(@when) = $year])"
+                                                  select="count($events[year-from-date(@when) = $year])"
                                                 />
                                             </xsl:variable>
                                             <rect x="{50 + ($year - $start-year) * 10 - 4}"
                                                 y="{250 - $count-year-events * (240 div $max-count)}"
                                                 width="8"
                                                 height="{$count-year-events * (240 div $max-count)}"
-                                                fill="#045344"/>
+                                                fill="#045344">
+                                                <title><xsl:value-of select="concat($year, ': ', $count-year-events)"/></title>
+                                            </rect>
                                         </xsl:for-each>
                                     </svg>
                                 </xsl:if>
@@ -348,7 +474,7 @@
                                     <xsl:when test="$anzahl-aufenthalte lt 12">
                                         <ul>
                                             <xsl:for-each
-                                                select="$distinctPlaces/tei:place[@xml:id = $current-xml-id]/tei:listEvent/tei:event">
+                                                select="$events">
                                                 <li>
                                                   <a href="{concat($tag-page, '#', @when)}">
                                                   <xsl:value-of select="tei:eventName"/>
@@ -360,7 +486,7 @@
                                     <xsl:otherwise>
                                         <ul>
                                             <xsl:for-each-group
-                                                select="$distinctPlaces/tei:place[@xml:id = $current-xml-id]/tei:listEvent/tei:event"
+                                                select="$events"
                                                 group-by="substring(@when, 1, 4)">
                                                 <details>
                                                   <summary>

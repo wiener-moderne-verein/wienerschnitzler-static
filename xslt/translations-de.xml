@@ -368,6 +368,13 @@
     <text key="place.map">Karte</text>
     <text key="place.affiliations">Zugehörigkeiten</text>
     <text key="place.stays">Aufenthalte</text>
+    <text key="place.nearby">In der Nähe</text>
+    <text key="place.nearby_same">am selben Punkt</text>
+    <text key="place.profile_days">Aufenthaltstage</text>
+    <text key="place.profile_years">Jahre mit Aufenthalten</text>
+    <text key="place.profile_first">Erster Nachweis</text>
+    <text key="place.profile_last">Letzter Nachweis</text>
+    <text key="place.profile_only">Einziger Nachweis</text>
     <text key="place.close_map">Karte schließen</text>
     <text key="place.openstreetmap_aria">OpenStreetMap - öffnet in neuem Fenster</text>
     <text key="place.openstreetmap">OpenStreetMap</text>
